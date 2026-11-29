@@ -1,0 +1,15 @@
+.qt-access { width:min(100% - 32px, 34rem); margin:5rem auto; padding:clamp(1rem,5vw,2rem); color:#181312; background:#fffaf5; border:1px solid #e8d7ce; border-radius:16px; box-sizing:border-box; }
+.qt-access h1 { font-size:clamp(1.7rem,6vw,2.3rem); margin:.35rem 0 .6rem; line-height:1.12; }
+.qt-access h2 { font-size:1.25rem; margin:1.2rem 0 .4rem; }
+.qt-access__eyebrow { text-transform:uppercase; font-weight:700; font-size:.72rem; letter-spacing:.1em; color:#821d27; }
+.qt-access form { display:grid; gap:.75rem; margin:1.4rem 0; }
+.qt-access label { font-weight:700; }
+.qt-access input:not([type=checkbox]), .qt-access button { box-sizing:border-box; min-width:0; width:100%; min-height:46px; font-size:1rem; border-radius:8px; padding:.65rem .75rem; }
+.qt-access input:not([type=checkbox]) { border:1px solid #765d58; color:#1e1716; background:#fff; }
+.qt-access button { background:#821d27; color:#fff; border:1px solid #821d27; cursor:pointer; font-weight:700; }
+.qt-access button:disabled { cursor:default; opacity:.65; }
+.qt-access .qt-access__quiet { background:transparent; color:#821d27; }
+.qt-access__checkbox { display:flex; align-items:center; gap:.55rem; min-height:44px; }
+.qt-access__checkbox input { width:1.1rem; height:1.1rem; flex-shrink:0; }
+.qt-access__error { color:#821d27; font-weight:700; }
+.qt-access :focus-visible { outline:2px solid #821d27; outline-offset:3px; }

@@ -5,11 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/prerender.mjs && node scripts/check-hobby-api.mjs && node scripts/check-industry-render.mjs && node scripts/check-private-pages.mjs && node scripts/check-preview-widths.mjs && node scripts/check-beauty-references.mjs && node scripts/check-events-references.mjs && node scripts/check-distinct-fashion-events.mjs && node scripts/check-december-project-email.mjs && node scripts/check-accessory-references.mjs && node scripts/check-stay-references.mjs && node scripts/check-december-world-inner.mjs && node --test tests/qutline-delivery.test.mjs",
+    "build": "vite build && node scripts/prerender.mjs && node scripts/check-hobby-api.mjs && node scripts/check-industry-render.mjs && node scripts/check-private-pages.mjs && node scripts/check-preview-widths.mjs && node scripts/check-beauty-references.mjs && node scripts/check-events-references.mjs && node scripts/check-distinct-fashion-events.mjs && node scripts/check-december-project-email.mjs && node scripts/check-accessory-references.mjs && node scripts/check-stay-references.mjs && node scripts/check-december-world-inner.mjs && node --test tests/qutline-delivery.test.mjs tests/qutline-entitlement.test.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.0.0",
+    "@vercel/functions": "^3.12.0",
     "pdfjs-dist": "^5.7.284",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
@@ -17,6 +18,7 @@
     "tesseract.js": "^6.0.1"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1",
     "@vitejs/plugin-react": "^4.3.1",
     "autoprefixer": "^10.4.19",
     "postcss": "^8.4.40",

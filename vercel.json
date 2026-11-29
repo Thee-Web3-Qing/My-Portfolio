@@ -34,5 +34,10 @@
       "source": "/api/december/verify",
       "destination": "/api/december?operation=verify"
     }
-  ]
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "internal-qutline-entitlement": false
+    }
+  }
 }

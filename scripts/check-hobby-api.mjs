@@ -17,7 +17,7 @@ async function enumerate(dir, prefix = '') {
 }
 await enumerate(join(root,'api'))
 if (filePaths.length > 12) throw new Error('Vercel Hobby API count exceeded: '+filePaths.length+' > 12')
-if (filePaths.length!==11) throw new Error('Expected eleven API functions including workflow checkout; found '+filePaths.length)
+if (filePaths.length!==12) throw new Error('Expected twelve API functions including workflow checkout; found '+filePaths.length)
 
 const vercel=JSON.parse(await readFile(join(root,'vercel.json'),'utf8'))
 const operations = {image:'POST',initialize:'GET',intake:'GET',progress:'POST',reminders:'DELETE',status:'POST',upload:'GET',verify:'POST'}
@@ -42,4 +42,5 @@ const missing={method:'GET',query:{operation:'unknown'},headers:{}}
 const unknown={code:0,setHeader(){return this},status(code){this.code=code;return this},json(){return this}}
 await december(missing,unknown)
 if(unknown.code!==404) throw new Error('Unknown API operations must fail closed')
+if (!filePaths.includes('qutline-access.js')) throw new Error('Missing single Qutline access mount')
 console.log('Verified '+filePaths.length+' serverless API routes, all eight December rewrites, and handler method checks.')

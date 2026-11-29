@@ -143,6 +143,14 @@ const staticRoutes = {
     paragraphs:['Use your Paystack transaction reference and payment email to submit your website requirements.'],
     type:'WebPage',noindex:true,
   },
+  '/qutline-access': {
+    title:'Private Qutline transcription pilot',
+    description:'Private sign-in for Qutline transcription testing.',
+    label:'Qutline transcription',
+    heading:'Qutline transcription',
+    paragraphs:[],
+    type:'WebPage',noindex:true,
+  },
   '/payment/callback': {
     title: 'Payment Verification | Qing The Creator',
     description: 'Verify the status of a Paystack payment for the December website sale, Qing’s Vibecoding Class or creative workflows.',
@@ -219,7 +227,7 @@ const previewRoutes = Object.fromEntries(INDUSTRIES.flatMap(industry =>
 ))
 
 export const servicePaths = Object.keys(services).map((slug) => `/services/${slug}`)
-export const publicPaths = [...Object.keys(staticRoutes).filter(path => !['/admin','/december/track','/december/details','/payment/callback'].includes(path)), ...Object.keys(demoRoutes), ...Object.keys(previewRoutes), ...servicePaths]
+export const publicPaths = [...Object.keys(staticRoutes).filter(path => !['/admin','/december/track','/december/details','/payment/callback','/qutline-access'].includes(path)), ...Object.keys(demoRoutes), ...Object.keys(previewRoutes), ...servicePaths]
 
 export function getSeoForPath(pathname) {
   const cleanPath = pathname === '/' ? '/' : pathname.replace(/\/$/, '')

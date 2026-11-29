@@ -3,6 +3,7 @@
 import {readFile,stat} from 'node:fs/promises'
 import {join} from 'node:path'
 const routes=['admin','december/track','december/details','payment/callback']
+if(process.env.VITE_QUTLINE_ENTITLEMENTS_ENABLED==='true')routes.push('qutline-access')
 const cfg=JSON.parse(await readFile('vercel.json','utf8'))
 for(const route of routes){
  const path=join('dist',route+'.html')
@@ -15,4 +16,4 @@ for(const route of routes){
   throw new Error('Private SPA entrypoint incorrectly overwritten by rewrite: /'+route)
  }
 }
-console.log('Verified four private website and Paystack callback entrypoint files.')
+console.log('Verified '+routes.length+' private utility entrypoint files.')
