@@ -185,7 +185,7 @@ import { createPortal } from 'react-dom'
       tags: ['AI Pipeline', 'Creator Tools', 'Multi-Platform'],
       status: 'Live Demo',
       links: {
-        demo: 'https://verniqxyz.lovable.app/',
+        demo: 'https://verniq-design-preview-kpgqync27-qings-projects-37a862db.vercel.app',
         repo: null,
       },
     },
