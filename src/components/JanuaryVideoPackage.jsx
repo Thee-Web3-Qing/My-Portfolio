@@ -4,6 +4,14 @@ const WHATSAPP_URL = 'https://wa.me/qr/RXOOOIDIHPHUD1?s=p'
 
 const packages = [
   {
+    key: 'starter',
+    label: 'Monthly editing starter',
+    price: '$120',
+    period: '/ month',
+    volume: '4 finished videos',
+    description: 'Start with four edits a month from the footage you send. Each finished video is up to 60 seconds.',
+  },
+  {
     key: 'edit',
     label: 'You film. I edit.',
     price: '$300',
