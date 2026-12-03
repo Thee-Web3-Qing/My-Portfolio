@@ -1,0 +1,88 @@
+import './JanuaryVideoPackage.css'
+
+const WHATSAPP_URL = 'https://wa.me/qr/RXOOOIDIHPHUD1?s=p'
+
+const packages = [
+  {
+    key: 'starter',
+    label: 'Monthly editing starter',
+    price: '$120',
+    period: '/ month',
+    volume: '4 finished videos',
+    description: 'Start with four edits a month from the footage you send. Each finished video is up to 60 seconds.',
+  },
+  {
+    key: 'edit',
+    label: 'You film. I edit.',
+    price: '$300',
+    volume: '12 finished videos',
+    description: 'Send your raw talking-head clips. I’ll tighten the delivery, clean up the audio, and add captions, visuals and motion that fit your brand.',
+  },
+  {
+    key: 'ai',
+    label: 'AI video + editing',
+    price: '$450',
+    volume: '12 finished videos',
+    description: 'Send your scripts. I’ll create the AI talking-head videos and edit them from start to finish. No filming needed.',
+  },
+  {
+    key: 'retainer',
+    label: 'Annual editing retainer',
+    price: '$1,200',
+    period: '/ year',
+    volume: '52 videos, one per week',
+    description: 'Send your footage throughout the year. You get four more videos than four 12-video packs, with each finished edit up to 60 seconds.',
+  },
+]
+
+export default function JanuaryVideoPackage() {
+  return (
+    <section className="jan-video" id="january-video-pack" aria-labelledby="jan-video-title">
+      <div className="jan-video-inner">
+        <div className="jan-video-top">
+          <div className="jan-video-lead">
+            <p className="jan-video-kicker"><span /> January 2027 · Video packages</p>
+            <h1 id="jan-video-title">Launch with three months of <em>content ready.</em></h1>
+            <p>Rebranding or launching in January? Get 12 polished short-form videos ready to post, one a week for three months. Each finished video is up to 60 seconds.</p>
+            <p>For businesses and agencies that need to look professional and publish consistently, and for creatives, educators and mentors who want to show up every week.</p>
+            <a className="jan-video-cta" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+              Chat on business WhatsApp <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <aside className="jan-video-quote" aria-label="Featured AI production package">
+            <p className="jan-video-kicker">AI production + editing</p>
+            <p className="jan-video-price">$450 <span>USD</span></p>
+            <p className="jan-video-price-note">12 ready-to-post videos. No filming.</p>
+            <div className="jan-video-contact">
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" aria-label="Open business WhatsApp for @qingthecreator_">
+                <img src="/images/january-whatsapp-qr.png" width="116" height="116" alt="QR code for Qing’s business WhatsApp" />
+              </a>
+              <div><strong>@qingthecreator_</strong><span>Scan the code on desktop or tap to chat on your phone.</span></div>
+            </div>
+          </aside>
+        </div>
+        <div className="jan-video-options">
+          <div className="jan-video-section-label"><span>01</span><h2>Choose your package</h2></div>
+          <div className="jan-video-grid">
+            {packages.map(({key, label, price, period, volume, description}) => (
+              <article key={key} className={key === 'ai' ? 'jan-video-plan jan-video-plan-featured' : 'jan-video-plan'}>
+                <h3>{label}</h3>
+                <p className="jan-video-plan-price">{price}<small>{period && ` ${period}`}</small></p>
+                <strong>{volume}</strong>
+                <p>{description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+        <div className="jan-video-process">
+          <div className="jan-video-section-label"><span>02</span><h2>How it works</h2></div>
+          <ol>
+            <li><strong>Tell me what you’re launching.</strong><span>Message me on WhatsApp with your launch date, audience and the package you want.</span></li>
+            <li><strong>Share your footage or scripts.</strong><span>Send your brand assets and examples you like so the edits look and feel like your brand.</span></li>
+            <li><strong>Get videos ready to post.</strong><span>We’ll agree your delivery dates and send edited, captioned videos for your posting calendar.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  )
+}
