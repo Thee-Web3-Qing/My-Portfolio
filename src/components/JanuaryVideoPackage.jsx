@@ -42,9 +42,9 @@ export default function JanuaryVideoPackage() {
         <div className="jan-video-top">
           <div className="jan-video-lead">
             <p className="jan-video-kicker"><span /> January 2027 · Video packages</p>
-            <h1 id="jan-video-title">Launch with three months of <em>content ready.</em></h1>
-            <p>Rebranding or launching in January? Get 12 polished short-form videos ready to post, one a week for three months. Each finished video is up to 60 seconds.</p>
-            <p>For businesses and agencies that need to look professional and publish consistently, and for creatives, educators and mentors who want to show up every week.</p>
+            <h1 id="jan-video-title">Build your brand. <em>Post consistently.</em></h1>
+            <p>Building a personal brand or keeping your business visible? Get polished short-form videos you can post every week. The 12-video pack covers three months, with each finished video up to 60 seconds.</p>
+            <p>For businesses, agencies, creatives, educators and mentors. Use the videos to teach, share your work, promote an offer or announce something new.</p>
             <a className="jan-video-cta" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
               Chat on business WhatsApp <span aria-hidden="true">↗</span>
             </a>
@@ -77,7 +77,7 @@ export default function JanuaryVideoPackage() {
         <div className="jan-video-process">
           <div className="jan-video-section-label"><span>02</span><h2>How it works</h2></div>
           <ol>
-            <li><strong>Tell me what you’re launching.</strong><span>Message me on WhatsApp with your launch date, audience and the package you want.</span></li>
+            <li><strong>Tell me what you’re working on.</strong><span>Message me on WhatsApp with your goals, audience and the package you want. If you have a deadline, include it.</span></li>
             <li><strong>Share your footage or scripts.</strong><span>Send your brand assets and examples you like so the edits look and feel like your brand.</span></li>
             <li><strong>Get videos ready to post.</strong><span>We’ll agree your delivery dates and send edited, captioned videos for your posting calendar.</span></li>
           </ol>
