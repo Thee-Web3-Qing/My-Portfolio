@@ -1,3 +1,4 @@
+import JanuaryVideoPackage from '../components/JanuaryVideoPackage'
 import { Link } from 'react-router-dom'
   import { serviceList } from '../data/services'
   const offers = [
@@ -74,9 +75,10 @@ import { Link } from 'react-router-dom'
   export default function Hire() {
     return (
       <div className="portfolio-hire hire-editorial animate-fadeUp">
+        <JanuaryVideoPackage />
         <header className="hire-editorial-hero">
           <p>Work with Qing</p>
-          <h1>Bring me in when<br />the idea needs <em>fire.</em></h1>
+          <h2>Bring me in when<br />the idea needs <em>fire.</em></h2>
           <div><p>I work with founders, creators, teams, and communities that need sharper stories, stronger content, and products people understand quickly.</p><span>Available worldwide · Remote</span></div>
           <aside className="hire-hero-system" aria-label="Strategy, story and product services">
             <div className="hire-hero-orbit"><i /><i /><i /></div>
@@ -87,7 +89,7 @@ import { Link } from 'react-router-dom'
         </header>
         <section className="hire-packages">
           <div className="hire-packages-intro">
-            <p>Content packages</p>
+            <p>Full-service production</p>
             <h2>Consistent videos,<br />handled end to end.</h2>
             <span>I handle the research, scripting, and full production for every video.</span>
           </div>
