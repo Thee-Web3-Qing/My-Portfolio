@@ -32,6 +32,11 @@ test('Validate, deliver all services to the owner only, and fail honestly', asyn
     assert.equal(sent.at(-1).reply_to, good.email)
     assert.equal(sent.at(-1).subject, 'Portfolio enquiry: ' + title)
   }
+  assert.equal(await req({ body: { ...good, attribution: { source: 'instagram', medium: 'paid_social', campaign: 'editing_us', path: '/hire/video-editing' } }}), 200)
+  assert.match(sent.at(-1).text, /Ad campaign: editing_us/)
+  assert.match(sent.at(-1).text, /Ad landing page: \/hire\/video-editing/)
+  assert.equal(await req({ body: { ...good, attribution: { source: 'instagram', campaign: 'invalid\nlabel', path: '/hire/video-editing' } }}), 200)
+  assert.doesNotMatch(sent.at(-1).text, /Ad campaign:/)
   mock.mock.mockImplementationOnce(async () => ({ ok: false, status: 503 }))
   assert.equal(await req(), 502)
   delete process.env.RESEND_API_KEY

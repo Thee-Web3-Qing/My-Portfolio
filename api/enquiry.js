@@ -1,5 +1,7 @@
 import { hireDestinations } from '../src/data/hire.js'
 
+import { sanitizeHireAttribution } from '../src/data/hireAttribution.js'
+
 const services = new Map(hireDestinations.map(({ key, title }) => [key, title]))
 const budgets = new Set(['Not sure yet', 'Under $300', '$300–$750', '$750–$1,500', '$1,500–$3,000', '$3,000+'])
 const allowedOrigins = new Set(['https://qingthecreator.xyz', 'https://www.qingthecreator.xyz'])
@@ -25,6 +27,13 @@ export default async function handler(req, res) {
   if (body === null || typeof body !== 'object' || Array.isArray(body)) return res.status(400).json({ error: 'Please check the form and try again.' })
   if (clean(body.companyWebsite)) return res.status(400).json({ error: 'Could not send the enquiry.' })
   const name = clean(body.name), email = clean(body.email), details = clean(body.details)
+  const campaign = sanitizeHireAttribution(body.attribution)
+  const trackingLines = campaign ? [
+    'Ad campaign: ' + campaign.campaign,
+    'Ad source: ' + campaign.source + (campaign.medium ? ' / ' + campaign.medium : ''),
+    'Ad landing page: ' + campaign.path,
+    ...(campaign.content ? ['Ad creative: ' + campaign.content] : []),
+  ] : []
   const service = services.get(clean(body.service)), budget = clean(body.budget), id = clean(body.id)
   if (!service || !name || name.length > 100 || /[\r\n]/.test(name) || email.length > 254 ||
       !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email) || details.length < 15 || details.length > 2500 ||
@@ -53,7 +62,7 @@ export default async function handler(req, res) {
         to: [inbox],
         reply_to: email,
         subject: 'Portfolio enquiry: ' + service,
-        text: ['Service: ' + service, 'Name: ' + name, 'Email: ' + email, 'Budget: ' + (budget || 'Not specified'), '', details].join('\n'),
+        text: ['Service: ' + service, 'Name: ' + name, 'Email: ' + email, 'Budget: ' + (budget || 'Not specified'), ...trackingLines, '', details].join('\n'),
       }),
       signal: AbortSignal.timeout(9000),
     })
