@@ -1,3 +1,5 @@
+import HireEnquiry from '../components/HireEnquiry.jsx'
+import HireProof from '../components/HireProof.jsx'
 import EditorialArrow from '../components/EditorialArrow.jsx'
 import { useEffect } from 'react'
 import JanuaryVideoPackage from '../components/JanuaryVideoPackage'
@@ -74,7 +76,6 @@ import './HireDirectory.css'
     { term: '3 months', price: '$1,500', detail: '12 videos across three months', featured: true },
     { term: '6 months', price: '$2,800', detail: '24 videos across six months' },
   ]
-  const BOOKING_URL = 'https://askbookie.xyz/store/qingthecreator'
 
 const serviceKeys = {
   websites: 'mobile-first-websites',
@@ -88,8 +89,8 @@ export default function Hire() {
   const { offer } = useParams()
   const { hash } = useLocation()
   useEffect(() => {
-    if (hash === '#january-video-pack') document.getElementById('january-video-pack')?.scrollIntoView({ block: 'start' })
-    else window.scrollTo({ top: 0, behavior: 'instant' })
+    if (['#january-video-pack', '#hire-enquiry', '#hire-proof'].includes(hash)) document.getElementById(hash.slice(1))?.scrollIntoView({ block: 'start' })
+    else if (!hash) window.scrollTo({ top: 0, behavior: 'instant' })
   }, [offer, hash])
   if (offer && !hireDestinations.some(({ key }) => key === offer)) return <Navigate to="/hire" replace />
 
@@ -99,7 +100,7 @@ export default function Hire() {
         <header>
           <p className="hire-directory-eyebrow">Work with Qing · Remote worldwide</p>
           <h1 id="hire-directory-title">What do you need help with?</h1>
-          <p>Pick a service to see what’s included and how to book.</p>
+          <p>Pick a service to see what’s included, or <a className="hire-text-action" href="#hire-enquiry">send an enquiry <EditorialArrow /></a>.</p>
         </header>
         <ul className="hire-directory-grid">
           {hireDestinations.map(({ key, title, detail, price }, index) => (
@@ -113,6 +114,7 @@ export default function Hire() {
         </ul>
         <p className="hire-directory-bottom">Want the editing skills instead of hiring me? <Link to="/workflow">Shop Qutline workflows</Link></p>
       </section>
+      <HireEnquiry key="all" />
     </div>
   )
 
@@ -120,7 +122,7 @@ export default function Hire() {
     <div className="portfolio-hire hire-editorial hire-focused">
       <nav className="hire-back-wrap" aria-label="Hire navigation"><Link to="/hire" className="hire-back"><EditorialArrow back /> All services</Link></nav>
       {serviceKeys[offer] && <Service slug={serviceKeys[offer]} />}
-      {videoKeys[offer] && <JanuaryVideoPackage variant={videoKeys[offer]} />}
+      {videoKeys[offer] && <JanuaryVideoPackage variant={videoKeys[offer]} proof={<HireProof type={offer} />} />}
       {offer === 'video-production' && (
         <section className="hire-packages">
           <div className="hire-packages-intro">
@@ -128,6 +130,7 @@ export default function Hire() {
             <h1>Full video production</h1>
             <span>I handle the research, scripting, and full production for every video.</span>
           </div>
+          <HireProof type={offer} />
           <div className="hire-package-grid">
             {contentPackages.map((contentPackage) => (
               <article key={contentPackage.term} className={contentPackage.featured ? 'hire-package-card is-featured' : 'hire-package-card'}>
@@ -135,7 +138,7 @@ export default function Hire() {
                 <h3>{contentPackage.price}</h3>
                 <span>{contentPackage.detail}</span>
                 <ul><li>Research</li><li>Scripting</li><li>Full production</li></ul>
-                <a href={BOOKING_URL} target="_blank" rel="noreferrer">Choose package <EditorialArrow /></a>
+                <a href="#hire-enquiry">Ask about this package <EditorialArrow /></a>
               </article>
             ))}
           </div>
@@ -153,8 +156,8 @@ export default function Hire() {
               <span>{offer.badge}</span>
               <h3>{offer.title}</h3>
               <p>{offer.desc}</p>
-              <a href={BOOKING_URL} target="_blank" rel="noreferrer">
-                Contact me <EditorialArrow />
+              <a href="#hire-enquiry">
+                Send an enquiry <EditorialArrow />
               </a>
             </div>
           ))}
@@ -173,12 +176,13 @@ export default function Hire() {
                 <p>{session.price}</p>
                 <h3>{session.title}</h3>
                 <span>{session.desc}</span>
-                <a href={BOOKING_URL} target="_blank" rel="noreferrer">Book session <EditorialArrow /></a>
+                <a href="#hire-enquiry">Ask about this session <EditorialArrow /></a>
               </div>
             ))}
           </div>
         </section>
       )}
+      <HireEnquiry key={offer} offer={offer} />
     </div>
   )
 }
