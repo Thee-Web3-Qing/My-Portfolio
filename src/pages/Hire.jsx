@@ -1,3 +1,4 @@
+import EditorialArrow from '../components/EditorialArrow.jsx'
 import { useEffect } from 'react'
 import JanuaryVideoPackage from '../components/JanuaryVideoPackage'
 import { Link, Navigate, useLocation, useParams } from 'react-router-dom'
@@ -105,7 +106,7 @@ export default function Hire() {
             <li key={key} id={index === 0 ? 'january-video-pack' : undefined}>
               <Link className="hire-destination" to={`/hire/${key}`} data-featured={index === 0 ? '' : undefined}>
                 <span><strong>{title}</strong><small>{detail}{price && <> · <b>{price}</b></>}</small></span>
-                <span aria-hidden="true">↗</span>
+                <EditorialArrow />
               </Link>
             </li>
           ))}
@@ -117,7 +118,7 @@ export default function Hire() {
 
   return (
     <div className="portfolio-hire hire-editorial hire-focused">
-      <nav className="hire-back-wrap" aria-label="Hire navigation"><Link to="/hire" className="hire-back"><span aria-hidden="true">←</span> All services</Link></nav>
+      <nav className="hire-back-wrap" aria-label="Hire navigation"><Link to="/hire" className="hire-back"><EditorialArrow back /> All services</Link></nav>
       {serviceKeys[offer] && <Service slug={serviceKeys[offer]} />}
       {videoKeys[offer] && <JanuaryVideoPackage variant={videoKeys[offer]} />}
       {offer === 'video-production' && (
@@ -134,7 +135,7 @@ export default function Hire() {
                 <h3>{contentPackage.price}</h3>
                 <span>{contentPackage.detail}</span>
                 <ul><li>Research</li><li>Scripting</li><li>Full production</li></ul>
-                <a href={BOOKING_URL} target="_blank" rel="noreferrer">Choose package ↗</a>
+                <a href={BOOKING_URL} target="_blank" rel="noreferrer">Choose package <EditorialArrow /></a>
               </article>
             ))}
           </div>
@@ -153,7 +154,7 @@ export default function Hire() {
               <h3>{offer.title}</h3>
               <p>{offer.desc}</p>
               <a href={BOOKING_URL} target="_blank" rel="noreferrer">
-                Contact me ↗
+                Contact me <EditorialArrow />
               </a>
             </div>
           ))}
@@ -172,7 +173,7 @@ export default function Hire() {
                 <p>{session.price}</p>
                 <h3>{session.title}</h3>
                 <span>{session.desc}</span>
-                <a href={BOOKING_URL} target="_blank" rel="noreferrer">Book session ↗</a>
+                <a href={BOOKING_URL} target="_blank" rel="noreferrer">Book session <EditorialArrow /></a>
               </div>
             ))}
           </div>
