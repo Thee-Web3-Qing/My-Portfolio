@@ -1,3 +1,4 @@
+import { hireDestinations } from './data/hire.js'
 import { services } from './data/services.js'
 import { INDUSTRIES, LAYOUTS, getLayoutsForIndustry } from './data/december.js'
 
@@ -55,7 +56,13 @@ export const basePerson = {
   ],
 }
 
+const hireOfferRoutes = Object.fromEntries(hireDestinations.map(({ key, title, detail, price }) => {
+  const description = `${title} by Qing The Creator. ${detail}${price ? ` · ${price}` : ''}.`
+  return [`/hire/${key}`, { title: `${title} | Qing The Creator`, description, label: title, heading: title, paragraphs: [description, 'See what’s included and contact Qing to book.'], type: 'WebPage' }]
+}))
+
 const staticRoutes = {
+  ...hireOfferRoutes,
   '/': {
     title: 'Qing The Creator | AI Product Builder and Creative Strategist',
     description: 'Giwa Oluwasheedah, known as Qing The Creator, builds mobile-first websites, AI products, business systems and Web3 content campaigns from Lagos, Nigeria.',
@@ -90,10 +97,10 @@ const staticRoutes = {
     type: 'CollectionPage',
   },
   '/hire': {
-    title: 'Hire Qing | Websites, AI Products and Content Strategy',
-    description: 'Hire Qing The Creator for mobile-first websites, AI product development, business automation, prototyping or Web3 content strategy.',
+    title: 'Hire Qing | Video Editing, Website Builds and AI Services',
+    description: 'Choose video editing, AI talking-head creation, full video production, mobile-first websites, AI product builds, automation, content strategy or consulting.',
     label: 'Work with Qing',
-    heading: 'Hire Qing for websites, AI products, automation and content strategy.',
+    heading: 'What do you need help with?',
     paragraphs: [
       'Qing works with founders, creators, technology brands and small businesses that need help turning an idea or business problem into a clear, useful output.',
       'Project enquiries can be sent through WhatsApp or email.',

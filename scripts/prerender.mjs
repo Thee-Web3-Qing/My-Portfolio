@@ -70,7 +70,7 @@ function buildCrawlableContent(seo) {
     ? `<h2>What this service includes</h2><ul>${seo.service.deliverables.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>`
     : ''
   const serviceLinks = publicPaths
-    .filter((path) => path.startsWith('/services/'))
+    .filter((path) => path.startsWith('/services/') || path.startsWith('/hire/'))
     .map((path) => {
       const serviceSeo = getSeoForPath(path)
       return `<li><a href="${path}">${escapeHtml(serviceSeo.label)}</a></li>`

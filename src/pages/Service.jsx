@@ -4,9 +4,9 @@ import ClayArtifact from '../components/ClayArtifact.jsx'
 
 const WHATSAPP_URL = 'https://askbookie.xyz/store/qingthecreator'
 
-export default function Service() {
+export default function Service({ slug } = {}) {
   const { serviceSlug } = useParams()
-  const service = services[serviceSlug]
+  const service = services[slug || serviceSlug]
 
   if (!service) return <Navigate to="/hire" replace />
 
@@ -14,7 +14,7 @@ export default function Service() {
     <div className="portfolio-service-page py-10 sm:py-20">
       <section className="grid lg:grid-cols-[1.15fr_.65fr] gap-10 lg:gap-16 items-end pb-16 sm:pb-24 animate-fadeUp">
         <div>
-          <Link to="/hire" className="font-mono text-xs uppercase text-mid hover:text-electric">Services / {service.eyebrow}</Link>
+          {!slug && <Link to="/hire" className="font-mono text-xs uppercase text-mid hover:text-electric">Services / {service.eyebrow}</Link>}
           <p className="font-mono text-xs sm:text-sm uppercase tracking-[0.22em] text-electric mt-8 mb-4">{service.eyebrow}</p>
           <h1 className="font-display text-5xl sm:text-7xl font-extrabold leading-[0.98] tracking-[-0.04em]">{service.title}</h1>
           <p className="mt-6 max-w-3xl text-lg sm:text-xl leading-relaxed text-mid">{service.summary}</p>
