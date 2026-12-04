@@ -1,3 +1,4 @@
+import HireDirectContact from './HireDirectContact.jsx'
 import EditorialArrow from './EditorialArrow.jsx'
 import './JanuaryVideoPackage.css'
 
@@ -73,18 +74,17 @@ export default function JanuaryVideoPackage({ variant = 'all', proof = null }) {
             <p>{offer?.intro || 'Building a personal brand or keeping your business visible? Get polished short-form videos you can post every week. The 12-video pack covers three months, with each finished video up to 60 seconds.'}</p>
             <p className="jan-video-quick-price"><strong>{offer?.price || '$300 editing / $450 AI creation + editing'}</strong><span>{offer ? ' USD · 12 videos' : ' · 12 videos'}</span></p>
             <p>For businesses, agencies, creatives, educators and mentors. Use the videos to teach, share your work, promote an offer or announce something new.</p>
-            <div className="hire-service-actions"><a className="hire-action" href="#hire-enquiry">Enquire about a package <EditorialArrow /></a><a className="hire-text-action" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">WhatsApp <EditorialArrow /></a></div>
+            <div className="hire-service-actions"><a className="hire-action" href="#hire-enquiry">Enquire about a package <EditorialArrow /></a><a className="hire-text-action" href="#hire-proof">Watch the edits <EditorialArrow /></a></div>
+            <HireDirectContact whatsapp={WHATSAPP_URL} />
           </div>
-          <aside className="jan-video-quote" aria-label={offer?.kicker || "Featured AI production package"}>
-            <p className="jan-video-kicker">{offer?.kicker || 'AI production + editing'}</p>
-            <p className="jan-video-price">{offer?.price || '$450'} <span>USD</span></p>
-            <p className="jan-video-price-note">{offer?.note || '12 ready-to-post videos. No filming.'}</p>
-            <div className="jan-video-contact">
-              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" aria-label="Open business WhatsApp for @qingthecreator_">
-                <img src="/images/january-whatsapp-qr.png" width="116" height="116" alt="QR code for Qing’s business WhatsApp" />
-              </a>
-              <div><strong>@qingthecreator_</strong><span>Scan the code on desktop or tap to chat on your phone.</span></div>
-            </div>
+          <aside className="jan-video-preview" aria-label="Editing examples">
+            <a href="#hire-proof" className="jan-video-preview-link">
+              <div className="jan-video-preview-images">
+                <img src="/hire-proof/qutline-editorial.webp" width="460" height="818" alt="Red Editorial example" />
+                <img src="/hire-proof/showreel/creative-collage.webp" width="432" height="768" alt="Creative Collage example" />
+              </div>
+              <span>Red Editorial / Creative Collage <EditorialArrow /></span>
+            </a>
           </aside>
         </div>
         {proof}
@@ -108,6 +108,12 @@ export default function JanuaryVideoPackage({ variant = 'all', proof = null }) {
             <li><strong>{deliveryInput}</strong><span>Send your brand assets and examples you like so the edits look and feel like your brand.</span></li>
             <li><strong>Get videos ready to post.</strong><span>We’ll agree your delivery dates and send edited, captioned videos for your posting calendar.</span></li>
           </ol>
+        </div>
+        <div className="jan-video-contact jan-video-contact-end">
+          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" aria-label="Open business WhatsApp for @qingthecreator_">
+            <img src="/images/january-whatsapp-qr.png" width="116" height="116" loading="lazy" alt="QR code for Qing’s business WhatsApp" />
+          </a>
+          <div><strong>@qingthecreator_</strong><span>Prefer WhatsApp? Scan the code or tap it to chat.</span></div>
         </div>
       </div>
     </section>
