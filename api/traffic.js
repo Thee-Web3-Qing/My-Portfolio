@@ -82,7 +82,7 @@ export default async function handler(req,res){
   try{
    const sql=db()
    await ensure(sql)
-   const [totals,sources,daysData,previews,topPages]=await Promise.all([
+   const [totals,sources,daysData,previews,topPages,hireCampaigns]=await Promise.all([
     sql`SELECT
       (count(*) FILTER(WHERE event_type='page_view'))::int AS all_views,
       (count(DISTINCT visitor_id) FILTER(WHERE event_type='page_view'))::int AS all_visitors,
@@ -111,10 +111,16 @@ export default async function handler(req,res){
     sql`SELECT page_path AS path,count(*)::int AS views
       FROM december_analytics_events
       WHERE occurred_at >= ${since}::timestamptz AND event_type='page_view'
-      GROUP BY page_path ORDER BY views DESC LIMIT 12`
+      GROUP BY page_path ORDER BY views DESC LIMIT 12`,
+    sql`SELECT source,medium,campaign,page_path AS path,count(*)::int AS views,
+      count(DISTINCT visitor_id)::int AS visitors
+      FROM december_analytics_events
+      WHERE occurred_at >= ${since}::timestamptz AND event_type='page_view'
+        AND (page_path='/hire' OR page_path LIKE '/hire/%') AND campaign<>''
+      GROUP BY source,medium,campaign,page_path ORDER BY views DESC LIMIT 25`
    ])
    return res.status(200).json({periodDays:days,asOf:new Date().toISOString(),startedAt:since,
-      totals:totals[0]||{},sources,days:daysData,previews,topPages,
+      totals:totals[0]||{},sources,days:daysData,previews,topPages,hireCampaigns,
       note:'Collection begins after this feature is deployed. Visitors are approximate browser-based IDs; ad attribution requires UTM tags or an available referrer. Paid transactions are reported separately from Paystack.'})
   }catch(err){
    console.error('December analytics report failed:',err?.message)

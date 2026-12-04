@@ -1,5 +1,7 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { hireDestinations } from '../data/hire.js'
+import { useLocation } from 'react-router-dom'
+import { readHireAttribution } from '../data/hireAttribution.js'
 import EditorialArrow from './EditorialArrow.jsx'
 
 const email = 'qinglidah@gmail.com'
@@ -7,10 +9,13 @@ const budgets = ['Not sure yet', 'Under $300', '$300–$750', '$750–$1,500', '
 export default function HireEnquiry({ offer = '' }) {
   const [result, setResult] = useState({ state: 'ready' })
   const request = useRef({})
+  const attribution = useRef(null)
+  const location = useLocation()
+  useEffect(() => { attribution.current = readHireAttribution(location, { getItem: (key) => sessionStorage.getItem(key), setItem: (key, value) => sessionStorage.setItem(key, value), removeItem: (key) => sessionStorage.removeItem(key) }) }, [location.pathname, location.search])
   async function submit(event) {
     event.preventDefault()
     if (result.state === 'sending' || result.state === 'sent') return
-    const payload = Object.fromEntries(new FormData(event.currentTarget))
+    const payload = { ...Object.fromEntries(new FormData(event.currentTarget)), attribution: attribution.current }
     const signature = JSON.stringify(payload)
     if (request.current.signature !== signature) request.current = { signature, id: crypto.randomUUID() }
     setResult({ state: 'sending' })

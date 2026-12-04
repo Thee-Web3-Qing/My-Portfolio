@@ -59,6 +59,7 @@ export default function DecemberTrafficPanel({orders=[]}){
    {error&&<p className="da-traffic-error" role="alert">Traffic reporting: {error}. Existing payment records remain available.</p>}
    {data&&<div className="da-traffic-detail-grid">
     <Bars title="Where December visitors came from" items={data.sources||[]} getValue={x=>x.visitors} getLabel={x=>labelSource(x.source)+(x.campaign?' · '+x.campaign:'')} empty="No attributable landing visits recorded."/>
+    <Bars title="Hire ad visits by campaign" items={data.hireCampaigns||[]} getValue={x=>x.views} getLabel={x=>labelSource(x.source)+' · '+x.campaign+' · '+x.path} empty="No tagged Hire page views for this period." />
     <Bars title="Most selected design previews" items={data.previews||[]} getValue={x=>x.selections} getLabel={x=>(x.industry||'Unknown')+' / '+(x.layout||'Unknown')}/>
     <Bars title="Most visited pages" items={data.topPages||[]} getValue={x=>x.views} getLabel={x=>x.path}/>
     <Bars title="December traffic by Lagos date" items={data.days||[]} getValue={x=>x.visitors} getLabel={x=>x.day}/>
