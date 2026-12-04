@@ -17,7 +17,7 @@ try {
   const directory = render('/hire')
   assert.doesNotMatch(directory, /jan-video-top/)
   assert.match(directory, /id="january-video-pack"/)
-  assert.match(directory, /href="\/workflow"/)
+  assert.doesNotMatch(directory, /href="\/workflow"/)
   assert.match(directory, /id="hire-enquiry"/)
   for (const { key, title } of hireDestinations) {
     const path = '/hire/' + key
@@ -40,10 +40,11 @@ try {
     assert.doesNotMatch(v, /\+234/)
     assert.match(v, /https:\/\/t\.me\/QingTheCreator_/)
     assert.match(v, /iMessage/)
-    for (const label of ['Creative Collage','Qutline Motion','Qutline Launch','Qutline Vox']) assert.ok(v.includes(label), label)
-    assert.equal((v.match(/class="hire-showreel-tile"/g)||[]).length, 8)
+    for (const label of ['Creative Collage','Motion graphics','Ads &amp; product demos','Documentary']) assert.ok(v.includes(label), label)
+    assert.equal((v.match(/class="hire-showreel-tile"/g)||[]).length, 6)
 
   }
+  assert.doesNotMatch(edit, /kglhSvLNpjo|kmfdt33pQ9w|href="\/workflow"/)
   assert.match(edit, /\$120/)
   assert.match(edit, /\$300/)
   assert.match(edit, /\$1,200/)

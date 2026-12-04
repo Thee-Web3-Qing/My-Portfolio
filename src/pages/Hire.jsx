@@ -113,8 +113,7 @@ export default function Hire() {
             </li>
           ))}
         </ul>
-        <p className="hire-directory-bottom">Want the editing skills instead of hiring me? <Link to="/workflow">Shop Qutline workflows</Link></p>
-      </section>
+        </section>
       <HireEnquiry key="all" />
     </div>
   )
