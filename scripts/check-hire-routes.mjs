@@ -23,7 +23,7 @@ try {
     assert.ok(directory.includes(`href="${path}"`), path)
     const body = render(path)
     assert.ok(body.includes('All services'), path)
-    assert.doesNotMatch(body, /clay-artifact|rounded-blob|noise-card/, path)
+    assert.doesNotMatch(body, /clay-artifact|rounded-blob|noise-card|\p{Extended_Pictographic}|\uFE0F/u, path)
     const html = await readFile(`dist/hire/${key}.html`, 'utf8').catch(() => readFile(`dist/hire/${key}/index.html`, 'utf8'))
     assert.ok(html.includes(path), title)
   }

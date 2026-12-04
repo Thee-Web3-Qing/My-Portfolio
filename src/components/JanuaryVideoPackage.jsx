@@ -1,3 +1,4 @@
+import EditorialArrow from './EditorialArrow.jsx'
 import './JanuaryVideoPackage.css'
 
 const WHATSAPP_URL = 'https://wa.me/qr/RXOOOIDIHPHUD1?s=p'
@@ -73,7 +74,7 @@ export default function JanuaryVideoPackage({ variant = 'all' }) {
             <p className="jan-video-quick-price"><strong>{offer?.price || '$300 editing / $450 AI creation + editing'}</strong><span>{offer ? ' USD · 12 videos' : ' · 12 videos'}</span></p>
             <p>For businesses, agencies, creatives, educators and mentors. Use the videos to teach, share your work, promote an offer or announce something new.</p>
             <a className="jan-video-cta" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
-              Chat on business WhatsApp <span aria-hidden="true">↗</span>
+              Chat on business WhatsApp <EditorialArrow />
             </a>
           </div>
           <aside className="jan-video-quote" aria-label={offer?.kicker || "Featured AI production package"}>
