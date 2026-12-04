@@ -1,6 +1,9 @@
+import { useEffect } from 'react'
 import JanuaryVideoPackage from '../components/JanuaryVideoPackage'
-import { Link } from 'react-router-dom'
-  import { serviceList } from '../data/services'
+import { Link, Navigate, useLocation, useParams } from 'react-router-dom'
+import { hireDestinations } from '../data/hire.js'
+import Service from './Service.jsx'
+import './HireDirectory.css'
   const offers = [
     {
       title: 'Creative Director',
@@ -72,25 +75,56 @@ import { Link } from 'react-router-dom'
   ]
   const BOOKING_URL = 'https://askbookie.xyz/store/qingthecreator'
 
-  export default function Hire() {
-    return (
-      <div className="portfolio-hire hire-editorial animate-fadeUp">
-        <JanuaryVideoPackage />
-        <header className="hire-editorial-hero">
-          <p>Work with Qing</p>
-          <h2>Bring me in when<br />the idea needs <em>fire.</em></h2>
-          <div><p>I work with founders, creators, teams, and communities that need sharper stories, stronger content, and products people understand quickly.</p><span>Available worldwide · Remote</span></div>
-          <aside className="hire-hero-system" aria-label="Strategy, story and product services">
-            <div className="hire-hero-orbit"><i /><i /><i /></div>
-            <p>From loose idea to<br /><strong>clear direction.</strong></p>
-            <ol><li><span>01</span> Strategy</li><li><span>02</span> Story</li><li><span>03</span> Product</li></ol>
-            <b>Let’s build something useful ↗</b>
-          </aside>
+const serviceKeys = {
+  websites: 'mobile-first-websites',
+  'ai-products': 'ai-product-development',
+  automation: 'ai-business-automation',
+  'content-strategy': 'web3-content-strategy',
+}
+const videoKeys = { 'video-packages': 'all', 'video-editing': 'edit', 'ai-videos': 'ai' }
+
+export default function Hire() {
+  const { offer } = useParams()
+  const { hash } = useLocation()
+  useEffect(() => {
+    if (hash === '#january-video-pack') document.getElementById('january-video-pack')?.scrollIntoView({ block: 'start' })
+    else window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [offer, hash])
+  if (offer && !hireDestinations.some(({ key }) => key === offer)) return <Navigate to="/hire" replace />
+
+  if (!offer) return (
+    <div className="portfolio-hire hire-editorial">
+      <section className="hire-directory" aria-labelledby="hire-directory-title">
+        <header>
+          <p className="hire-directory-eyebrow">Work with Qing · Remote worldwide</p>
+          <h1 id="hire-directory-title">What do you need help with?</h1>
+          <p>Pick a service to see what’s included and how to book.</p>
         </header>
+        <ul className="hire-directory-grid">
+          {hireDestinations.map(({ key, title, detail, price }, index) => (
+            <li key={key} id={index === 0 ? 'january-video-pack' : undefined}>
+              <Link className="hire-destination" to={`/hire/${key}`} data-featured={index === 0 ? '' : undefined}>
+                <span><strong>{title}</strong><small>{detail}{price && <> · <b>{price}</b></>}</small></span>
+                <span aria-hidden="true">↗</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p className="hire-directory-bottom">Want the editing skills instead of hiring me? <Link to="/workflow">Shop Qutline workflows</Link></p>
+      </section>
+    </div>
+  )
+
+  return (
+    <div className="portfolio-hire hire-editorial hire-focused">
+      <nav className="hire-back-wrap" aria-label="Hire navigation"><Link to="/hire" className="hire-back"><span aria-hidden="true">←</span> All services</Link></nav>
+      {serviceKeys[offer] && <Service slug={serviceKeys[offer]} />}
+      {videoKeys[offer] && <JanuaryVideoPackage variant={videoKeys[offer]} />}
+      {offer === 'video-production' && (
         <section className="hire-packages">
           <div className="hire-packages-intro">
             <p>Full-service production</p>
-            <h2>Consistent videos,<br />handled end to end.</h2>
+            <h1>Full video production</h1>
             <span>I handle the research, scripting, and full production for every video.</span>
           </div>
           <div className="hire-package-grid">
@@ -105,21 +139,10 @@ import { Link } from 'react-router-dom'
             ))}
           </div>
         </section>
-        <section className="hire-editorial-section">
-          <div className="hire-section-heading"><p>Core services</p><h2>What I can do for you.</h2></div>
-          <div className="hire-service-grid">
-            {serviceList.map((service, index) => (
-              <Link key={service.slug} to={`/services/${service.slug}`} className="hire-service-card">
-                <span>0{index + 1}</span>
-                <h3>{service.eyebrow}</h3>
-                <p>{service.summary}</p>
-                <b>View service ↗</b>
-              </Link>
-            ))}
-          </div>
-        </section>
+      )}
+      {offer === 'collaborations' && (
         <section className="hire-editorial-section hire-roles-section">
-          <div className="hire-section-heading"><p>Ways to work together</p><h2>Choose the role you need.</h2></div>
+          <div className="hire-section-heading"><p>Ways to work together</p><h1>Collaborations &amp; hosting</h1></div>
           <div className="hire-role-list">
           {offers.map((offer) => (
             <div
@@ -136,8 +159,10 @@ import { Link } from 'react-router-dom'
           ))}
           </div>
         </section>
+      )}
+      {offer === 'consultations' && (
         <section className="hire-consultations">
-          <div className="hire-section-heading"><p>Consultations</p><h2>Come with the problem.<br />Leave with a plan.</h2></div>
+          <div className="hire-section-heading"><p>Consultations</p><h1>Consultations</h1></div>
           <div className="hire-consult-grid">
             {consultations.map((session) => (
               <div
@@ -152,6 +177,7 @@ import { Link } from 'react-router-dom'
             ))}
           </div>
         </section>
-      </div>
-    )
-  }
+      )}
+    </div>
+  )
+}

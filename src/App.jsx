@@ -66,6 +66,7 @@ import DecemberTrafficTracker from './components/DecemberTrafficTracker.jsx'
                   <Route path="/content" element={<Content />} />
                   <Route path="/products" element={<Products />} />
                   <Route path="/hire" element={<Hire />} />
+                  <Route path="/hire/:offer" element={<Hire />} />
                   <Route path="/experience" element={<Experience />} />
                   <Route path="/class" element={<Class />} />
                   <Route path="/workflow" element={<Workflow />} />
