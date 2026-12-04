@@ -38,6 +38,11 @@ try {
     assert.match(v, /wa\.me\/qr\/RXOOOIDIHPHUD1/)
     assert.match(v, /january-whatsapp-qr\.png/)
     assert.doesNotMatch(v, /\+234/)
+    assert.match(v, /https:\/\/t\.me\/QingTheCreator_/)
+    assert.match(v, /iMessage/)
+    for (const label of ['Creative Collage','Qutline Motion','Qutline Launch','Qutline Vox']) assert.ok(v.includes(label), label)
+    assert.equal((v.match(/class="hire-showreel-tile"/g)||[]).length, 8)
+
   }
   assert.match(edit, /\$120/)
   assert.match(edit, /\$300/)

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { hireDestinations } from '../data/hire.js'
 import { useLocation } from 'react-router-dom'
 import { readHireAttribution } from '../data/hireAttribution.js'
+import HireDirectContact from './HireDirectContact.jsx'
 import EditorialArrow from './EditorialArrow.jsx'
 
 const email = 'qinglidah@gmail.com'
@@ -39,6 +40,7 @@ export default function HireEnquiry({ offer = '' }) {
       <h2 id="hire-enquiry-title">Tell me what you need.</h2>
       <p>Share a little about your project. I’ll reply by email so we can talk through the work and pricing.</p>
       <a className="hire-text-action" href={'mailto:' + email + '?subject=Project%20enquiry'}>Prefer to email me? <EditorialArrow /></a>
+      <HireDirectContact />
     </div>
     <div>
       {result.state === 'sent' ? <p className="hire-enquiry-status" role="status">Enquiry sent. I’ll reply to the email you provided.</p> :

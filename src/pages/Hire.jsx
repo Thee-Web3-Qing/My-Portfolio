@@ -1,4 +1,5 @@
 import HireEnquiry from '../components/HireEnquiry.jsx'
+import HireShowreel from '../components/HireShowreel.jsx'
 import HireProof from '../components/HireProof.jsx'
 import EditorialArrow from '../components/EditorialArrow.jsx'
 import { useEffect } from 'react'
@@ -122,7 +123,7 @@ export default function Hire() {
     <div className="portfolio-hire hire-editorial hire-focused">
       <nav className="hire-back-wrap" aria-label="Hire navigation"><Link to="/hire" className="hire-back"><EditorialArrow back /> All services</Link></nav>
       {serviceKeys[offer] && <Service slug={serviceKeys[offer]} />}
-      {videoKeys[offer] && <JanuaryVideoPackage variant={videoKeys[offer]} proof={<HireProof type={offer} />} />}
+      {videoKeys[offer] && <JanuaryVideoPackage variant={videoKeys[offer]} proof={<HireShowreel key={offer} preferAI={offer === 'ai-videos'} />} />}
       {offer === 'video-production' && (
         <section className="hire-packages">
           <div className="hire-packages-intro">
