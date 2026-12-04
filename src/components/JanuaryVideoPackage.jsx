@@ -59,7 +59,7 @@ const focus = {
   },
 }
 
-export default function JanuaryVideoPackage({ variant = 'all' }) {
+export default function JanuaryVideoPackage({ variant = 'all', proof = null }) {
   const offer = focus[variant]
   const shownPackages = offer ? offer.keys.map((key) => packages.find((plan) => plan.key === key)) : packages
   const deliveryInput = variant === 'edit' ? 'Send your footage.' : variant === 'ai' ? 'Send your scripts.' : 'Share your footage or scripts.'
@@ -73,9 +73,7 @@ export default function JanuaryVideoPackage({ variant = 'all' }) {
             <p>{offer?.intro || 'Building a personal brand or keeping your business visible? Get polished short-form videos you can post every week. The 12-video pack covers three months, with each finished video up to 60 seconds.'}</p>
             <p className="jan-video-quick-price"><strong>{offer?.price || '$300 editing / $450 AI creation + editing'}</strong><span>{offer ? ' USD · 12 videos' : ' · 12 videos'}</span></p>
             <p>For businesses, agencies, creatives, educators and mentors. Use the videos to teach, share your work, promote an offer or announce something new.</p>
-            <a className="jan-video-cta" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
-              Chat on business WhatsApp <EditorialArrow />
-            </a>
+            <div className="hire-service-actions"><a className="hire-action" href="#hire-enquiry">Enquire about a package <EditorialArrow /></a><a className="hire-text-action" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">WhatsApp <EditorialArrow /></a></div>
           </div>
           <aside className="jan-video-quote" aria-label={offer?.kicker || "Featured AI production package"}>
             <p className="jan-video-kicker">{offer?.kicker || 'AI production + editing'}</p>
@@ -89,6 +87,7 @@ export default function JanuaryVideoPackage({ variant = 'all' }) {
             </div>
           </aside>
         </div>
+        {proof}
         <div className="jan-video-options">
           <div className="jan-video-section-label"><span>01</span><h2>Choose your package</h2></div>
           <div className="jan-video-grid">
@@ -105,7 +104,7 @@ export default function JanuaryVideoPackage({ variant = 'all' }) {
         <div className="jan-video-process">
           <div className="jan-video-section-label"><span>02</span><h2>How it works</h2></div>
           <ol>
-            <li><strong>Tell me what you’re working on.</strong><span>Message me on WhatsApp with your goals, audience and the package you want. If you have a deadline, include it.</span></li>
+            <li><strong>Tell me what you’re working on.</strong><span>Send an enquiry with your goals, audience and the package you want. If you have a deadline, include it.</span></li>
             <li><strong>{deliveryInput}</strong><span>Send your brand assets and examples you like so the edits look and feel like your brand.</span></li>
             <li><strong>Get videos ready to post.</strong><span>We’ll agree your delivery dates and send edited, captioned videos for your posting calendar.</span></li>
           </ol>
