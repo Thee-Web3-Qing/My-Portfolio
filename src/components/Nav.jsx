@@ -14,6 +14,7 @@ import { useLocation } from 'react-router-dom'
   export default function Nav() {
     const [open, setOpen] = useState(false)
     const { pathname } = useLocation()
+    const visibleLinks = pathname === '/hire' || pathname.startsWith('/hire/') ? links.filter(link => link.to !== '/workflow') : links
     const section = pathname === '/' ? 'home' : pathname.startsWith('/products') ? 'products' : pathname.startsWith('/class') ? 'class' : pathname.startsWith('/experience') ? 'experience' : pathname.startsWith('/content') ? 'content' : pathname.startsWith('/december') ? 'december' : 'other'
     return (
       <header className={`portfolio-nav portfolio-nav-${section} sticky top-0 z-50 bg-paper/90 backdrop-blur border-b border-line`}>
@@ -40,7 +41,7 @@ import { useLocation } from 'react-router-dom'
               <span className="sr-only">{open ? 'Close' : 'Menu'}</span>
             </button>
             <nav className="portfolio-desktop-nav hidden sm:flex gap-2 font-mono text-sm uppercase">
-              {links.map((link) => (
+              {visibleLinks.map((link) => (
                 <NavLink
                   key={link.to}
                   to={link.to}
@@ -58,7 +59,7 @@ import { useLocation } from 'react-router-dom'
           </div>
           {open && (
             <nav className="portfolio-mobile-nav sm:hidden mt-4 grid gap-2 font-mono text-xs uppercase">
-              {links.map((link) => (
+              {visibleLinks.map((link) => (
                 <NavLink
                   key={link.to}
                   to={link.to}

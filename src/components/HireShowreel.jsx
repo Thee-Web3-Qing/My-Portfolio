@@ -1,17 +1,17 @@
 import { useEffect, useMemo, useState } from 'react'
 import { DEFAULT_VIDEOS, validateVideos } from '../data/workflowVideos.js'
-import EditorialArrow from './EditorialArrow.jsx'
 
 const collage = { id: 'creative-collage', title: 'Creative Collage · AI presenter', local: true, aspect: '9:16' }
 const launch = [
-  { id: 'kmfdt33pQ9w', title: 'Qutline & Qutline Motion · Launch Ad', aspect: '9:16' },
   { id: '5P2f8rUQMGY', title: 'On My Way · Product Demo', aspect: '16:9' },
 ]
+const excludedPromos = new Set(['kglhSvLNpjo', 'kmfdt33pQ9w'])
+const displayTitles = { GhFWPw7bYNU: 'Red Editorial · AI-powered products', 'N5M08AA-pAI': 'TakeSort · Interface walkthrough' }
 const groups = [
-  { key: 'qutline', name: 'Talking-head edits', flow: 'Qutline', detail: 'Editorial and collage treatments built around the speaker.' },
-  { key: 'qutline-motion', name: 'Motion graphics', flow: 'Qutline Motion', detail: 'Interface animations that make the steps easy to follow.' },
-  { key: 'qutline-launch', name: 'Ads & demos', flow: 'Qutline Launch', detail: 'Product stories, interface demos and launch films.' },
-  { key: 'vox', name: 'Documentary', flow: 'Qutline Vox', detail: 'Narrated stories edited with visual evidence and context.' },
+  { key: 'qutline', name: 'Talking-head edits', flow: 'Style 01', detail: 'Editorial and collage treatments built around the speaker.' },
+  { key: 'qutline-motion', name: 'Motion graphics', flow: 'Style 02', detail: 'Interface animations that make the steps easy to follow.' },
+  { key: 'qutline-launch', name: 'Ads & product demos', flow: 'Style 03', detail: 'Product stories, interface demos and launch films.' },
+  { key: 'vox', name: 'Documentary', flow: 'Style 04', detail: 'Narrated stories edited with visual evidence and context.' },
 ]
 const pinnedArtwork = {
   GhFWPw7bYNU: '/hire-proof/qutline-editorial.webp',
@@ -33,11 +33,11 @@ export function hireShowreelSamples(list = DEFAULT_VIDEOS, preferAI = false) {
       items = preferAI ? [collage, ...items] : [...items.slice(0, 1), collage, ...items.slice(1)]
     }
     items = items.filter(v => {
-      if (shown.has(v.id)) return false
+      if (shown.has(v.id) || excludedPromos.has(v.id)) return false
       shown.add(v.id)
       return true
     })
-    return { ...group, items }
+    return { ...group, items: items.map(v => ({ ...v, title: displayTitles[v.id] || v.title })) }
   })
 }
 
@@ -71,13 +71,12 @@ export default function HireShowreel({ preferAI = false }) {
     <div className="hire-proof-heading">
       <p className="hire-directory-eyebrow">Selected work</p>
       <h2 id="hire-proof-title">See what I make.</h2>
-      <p>Watch finished examples across the four Qutline workflows.</p>
+      <p>Watch finished videos in different editing styles.</p>
     </div>
     {categories.map(({ key, name, flow, detail, items }, index) => <details open={index === 0 ? true : undefined} className="hire-showreel-group" key={key}>
       <summary><div><span className="hire-directory-eyebrow">{flow}</span><h3>{name}</h3></div><span className="hire-showreel-count">{items.length} {items.length === 1 ? 'video' : 'videos'}</span></summary>
       <p>{detail}</p>
       <div className="hire-showreel-grid">{items.map(sample => <Preview key={sample.id} sample={sample} />)}</div>
     </details>)}
-    <a className="hire-text-action" href="/workflow">Explore the editing workflows <EditorialArrow /></a>
   </section>
 }
