@@ -51,7 +51,7 @@ export const services = {
       ['Design', 'I create a clear mobile experience first, then adapt it cleanly for larger screens.'],
       ['Launch', 'I connect the required actions, test the pages and publish the finished website.'],
     ],
-    proof: ['Beauty by 3lle', '22Energy', 'Moment'],
+    proof: ['Beauty by 3lle', 'The Plug', 'Moment'],
     faq: [
       ['How long does a website take?', 'A focused business website is typically delivered within 14 days after the content, scope and required access are ready.'],
       ['Will the website work properly on phones?', 'Yes. I design the mobile experience first and then ensure it remains clean and usable on tablets, laptops and desktop screens.'],
@@ -138,7 +138,7 @@ export const services = {
       ['Prototype', 'I build the key screens and interactions so the idea can be explored on a real device.'],
       ['Learn', 'We review the experience, capture feedback and decide what belongs in the full product.'],
     ],
-    proof: ['The Authors Room', 'Moment', '22Energy'],
+    proof: ['The Authors Room', 'Moment', 'The Plug'],
     faq: [
       ['Is a prototype the finished product?', 'Not always. A prototype proves the experience and direction. It can later become the foundation of a production build if that is agreed in the scope.'],
       ['Can I show the prototype to investors or clients?', 'Yes. The prototype is designed to make the product idea easier to demonstrate and discuss.'],

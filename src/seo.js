@@ -14,7 +14,7 @@ const productWork = [
   { '@type': 'SoftwareApplication', name: 'Beauty by 3lle', applicationCategory: 'BusinessApplication', url: 'https://beauty-by3ll3.vercel.app/' },
   { '@type': 'SoftwareApplication', name: 'Moment', applicationCategory: 'BusinessApplication', url: 'https://moment-blush.vercel.app/' },
   { '@type': 'SoftwareApplication', name: 'The Authors Room', applicationCategory: 'BusinessApplication', url: 'https://the-authors-room.vercel.app/' },
-  { '@type': 'SoftwareApplication', name: '22Energy', applicationCategory: 'BusinessApplication', url: 'https://22-energy-rho.vercel.app/' },
+  { '@type': 'CreativeWork', name: 'The Plug', url: 'https://the-plug-understory.vercel.app/' },
   { '@type': 'SoftwareApplication', name: 'Bookie', applicationCategory: 'BusinessApplication', url: 'https://askbookie.xyz/' },
   { '@type': 'SoftwareApplication', name: 'Man of Ubuntu', applicationCategory: 'EducationalApplication', url: 'https://manofubuntu.org/' },
   { '@type': 'WebApplication', name: 'The Dragon Universe', applicationCategory: 'BusinessApplication', url: 'https://www.thedragonuniverse.io/' },
@@ -91,7 +91,7 @@ const staticRoutes = {
     label: 'Product portfolio',
     heading: 'Websites, AI products and digital platforms built for real goals.',
     paragraphs: [
-      'Spotlight work includes Bookie, Man of Ubuntu, The Dragon Universe, Gigga and Tab, alongside Beauty by 3lle, Moment, The Authors Room, 22Energy and AssetDNA.',
+      'Spotlight work includes Bookie, Man of Ubuntu, The Dragon Universe, Gigga and Tab, alongside Beauty by 3lle, Moment, The Authors Room, The Plug and AssetDNA.',
       'Each case study explains what the client wanted, what Qing built, the product features and the live deployment.',
     ],
     type: 'CollectionPage',

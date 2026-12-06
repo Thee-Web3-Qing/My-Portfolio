@@ -59,14 +59,15 @@ import { createPortal } from 'react-dom'
       },
     },
     {
-      name: "22Energy",
-      clientWanted: "A solar distributor landing page for households and companies that could explain high-capacity products, generate qualified enquiries, and support both individual and bulk buyers.",
-      delivered: "I built a responsive solar sales website with a guided system-sizing calculator, inverter and battery catalogue, dealer and distributor pricing, WhatsApp quote handoff, bulk-order enquiries, and location and contact details.",
-      tags: ["Solar Website", "Lead Generation", "Interactive Calculator"],
-      status: "First Build",
+      name: "The Plug",
+      clientWanted: "An independent concept exploring how a botanical brand could tell a story through packaging, texture and colour without relying on a conventional shop layout.",
+      delivered: "I designed and built Understory, a responsive collection with three original packaging studies, material filters, saved pieces and a side-by-side comparison.",
+      tags: ["Brand Concept", "Packaging Art Direction", "Interactive Website"],
+      status: "Design Concept",
+      independent: true,
       links: {
-        demo: "https://22-energy-rho.vercel.app/",
-        repo: "https://github.com/Thee-Web3-Qing/22Energy",
+        demo: "https://the-plug-understory.vercel.app/",
+        repo: null,
       },
     },
   ]
@@ -105,10 +106,6 @@ import { createPortal } from 'react-dom'
           <span className="mac-dot mac-red" />
           <span className="mac-dot mac-yellow" />
           <span className="mac-dot mac-green" />
-          <span className="products-browser-url">
-            {url.replace(/^https?:\/\//, '')}
-          </span>
-          {interactive && <a className="products-browser-open" href={url} target="_blank" rel="noreferrer">Open site ↗</a>}
         </div>
         <div className="products-browser-screen" ref={screenRef}>
           {image && !interactive ? (
@@ -278,7 +275,7 @@ import { createPortal } from 'react-dom'
                 <WebsitePreview url={p.links.demo} title={p.name} image={p.image} />
                 <div className="spotlight-product-meta">
                   <span>{String(index + 1).padStart(2, '0')}</span>
-                  <a href={p.links.demo || p.links.repo} target="_blank" rel="noreferrer" onClick={(event) => event.stopPropagation()} aria-label={`Open ${p.name} in a new tab`}>↗</a>
+
                 </div>
                 <h2>{p.name}</h2>
                 <p>{p.tags[0]}</p>
@@ -291,7 +288,7 @@ import { createPortal } from 'react-dom'
           <div className="flex items-end justify-between gap-6 mb-7">
             <div>
               <p className="font-mono text-xs uppercase tracking-widest text-electric mb-2">
-                Recent client builds
+                Recent client & concept builds
               </p>
               <h2 className="font-display text-3xl sm:text-4xl font-bold">
                 The brief and the build.
@@ -318,7 +315,7 @@ import { createPortal } from 'react-dom'
                 </div>
                 <div className="space-y-5 mb-5">
                   <div>
-                    <p className="font-mono text-xs uppercase text-coral mb-2">What the client wanted</p>
+                    <p className="font-mono text-xs uppercase text-coral mb-2">{project.independent ? "The design brief" : "What the client wanted"}</p>
                     <p className="text-sm text-mid leading-relaxed">{project.clientWanted}</p>
                   </div>
                   <div>
@@ -334,11 +331,7 @@ import { createPortal } from 'react-dom'
                   ))}
                 </div>
                 <div className="mt-auto flex gap-3 font-mono text-xs uppercase flex-wrap">
-                  {project.links.demo && (
-                    <a href={project.links.demo} target="_blank" rel="noreferrer" onClick={(event) => event.stopPropagation()} className="px-4 py-2 rounded-full bg-ink text-paper hover:bg-electric transition-colors">
-                      View deployed site
-                    </a>
-                  )}
+
                   {project.links.repo && (
                     <a href={project.links.repo} target="_blank" rel="noreferrer" onClick={(event) => event.stopPropagation()} className="px-4 py-2 rounded-full border border-ink hover:bg-line transition-colors">
                       View code
@@ -393,17 +386,7 @@ import { createPortal } from 'react-dom'
                 <button type="button" onClick={(event) => { event.stopPropagation(); setSelectedProduct(p) }} className="products-details-button">
                   View details
                 </button>
-                {p.links.demo && (
-                  <a
-                    href={p.links.demo}
-                    target="_blank"
-                    rel="noreferrer"
-                    onClick={(event) => event.stopPropagation()}
-                    className="px-4 py-2 rounded-full bg-ink text-paper hover:bg-electric transition-colors"
-                  >
-                    Live demo
-                  </a>
-                )}
+
                 {p.links.repo && (
                   <a
                     href={p.links.repo}
@@ -426,7 +409,7 @@ import { createPortal } from 'react-dom'
             <article className="product-detail-modal" role="dialog" aria-modal="true" aria-labelledby="product-detail-title">
               <div className="product-detail-toolbar">
                 <span>Live product preview</span>
-                <a href={selectedProduct.links.demo || selectedProduct.links.repo} target="_blank" rel="noreferrer">Open in new tab ↗</a>
+
                 <button type="button" className="product-detail-close" onClick={() => setSelectedProduct(null)} aria-label="Close product details">×</button>
               </div>
               <WebsitePreview url={selectedProduct.links.demo || selectedProduct.links.repo} title={selectedProduct.name} image={selectedProduct.image} interactive />
@@ -436,7 +419,7 @@ import { createPortal } from 'react-dom'
                 {selectedProduct.clientWanted && <><h3>The brief</h3><p>{selectedProduct.clientWanted}</p><h3>What I built</h3></>}
                 <p>{selectedProduct.tagline || selectedProduct.delivered}</p>
                 <div className="product-detail-tags">{selectedProduct.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-                <a href={selectedProduct.links.demo || selectedProduct.links.repo} target="_blank" rel="noreferrer">Open full product ↗</a>
+
               </div>
             </article>
           </div>,
