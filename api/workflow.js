@@ -2,7 +2,11 @@ import { getWorkflowVideos } from './_lib/workflowVideos.js'
 import { WORKFLOWS } from '../src/data/workflows.js'
 import { configuredKey, db, environment, initializePayment, makeReference } from './_lib/payments.js'
 
+// Standalone Nigeria video preview checkout shares this function slot, not workflow order logic.
+import ngVideoCheckout from './_lib/ngVideoCheckout.js'
+
 export default async function handler(req,res) {
+  if (req.query?.ng_video_checkout === '1') return ngVideoCheckout(req,res)
   res.setHeader('Cache-Control','no-store')
   if (req.method === 'GET') {
     let videos

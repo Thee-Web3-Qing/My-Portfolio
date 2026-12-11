@@ -88,12 +88,23 @@ const videoKeys = { 'video-packages': 'all', 'video-editing': 'edit', 'ai-videos
 
 export default function Hire() {
   const { offer } = useParams()
-  const { hash } = useLocation()
+  const { hash, search } = useLocation()
+  const nigeria = offer === 'video-packages-ng'
+  const query = new URLSearchParams(search)
+  const reference = query.get('reference') || query.get('trxref')
   useEffect(() => {
-    if (['#january-video-pack', '#hire-enquiry', '#hire-proof'].includes(hash)) document.getElementById(hash.slice(1))?.scrollIntoView({ block: 'start' })
+    if (nigeria && reference && !hash) document.getElementById('ng-video-confirmation')?.scrollIntoView({block:'start'})
+    else if (['#january-video-pack', '#hire-enquiry', '#hire-proof', '#ng-video-plans'].includes(hash)) document.getElementById(hash.slice(1))?.scrollIntoView({ block: 'start' })
     else if (!hash) window.scrollTo({ top: 0, behavior: 'instant' })
-  }, [offer, hash])
-  if (offer && !hireDestinations.some(({ key }) => key === offer)) return <Navigate to="/hire" replace />
+  }, [offer, hash, reference, nigeria])
+  if (offer && !nigeria && !hireDestinations.some(({ key }) => key === offer)) return <Navigate to="/hire" replace />
+
+  if (nigeria) return (
+    <div className="portfolio-hire hire-editorial hire-focused">
+      <nav className="hire-back-wrap" aria-label="Hire navigation"><Link to="/hire" className="hire-back"><EditorialArrow back /> All services</Link></nav>
+      <JanuaryVideoPackage nigeria reference={reference} proof={<HireShowreel />} />
+    </div>
+  )
 
   if (!offer) return (
     <div className="portfolio-hire hire-editorial">

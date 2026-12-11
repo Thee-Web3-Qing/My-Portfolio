@@ -3,6 +3,10 @@
   "trailingSlash": false,
   "rewrites": [
     {
+      "source": "/api/ng-video-checkout",
+      "destination": "/api/workflow?ng_video_checkout=1"
+    },
+    {
       "source": "/api/december/image",
       "destination": "/api/december?operation=image"
     },

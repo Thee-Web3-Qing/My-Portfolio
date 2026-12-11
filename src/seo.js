@@ -63,6 +63,12 @@ const hireOfferRoutes = Object.fromEntries(hireDestinations.map(({ key, title, d
 
 const staticRoutes = {
   ...hireOfferRoutes,
+  '/hire/video-packages-ng': {
+    title:'Video packages for Nigeria | Qing The Creator',
+    description:'Preview Nigerian pricing for video editing and AI talking-head production.',
+    heading:'Video packages for Nigeria', label:'Video packages for Nigeria', paragraphs:[],
+    type:'WebPage', noindex:true,
+  },
   '/': {
     title: 'Qing The Creator | AI Product Builder and Creative Strategist',
     description: 'Giwa Oluwasheedah, known as Qing The Creator, builds mobile-first websites, AI products, business systems and Web3 content campaigns from Lagos, Nigeria.',
@@ -226,7 +232,7 @@ const previewRoutes = Object.fromEntries(INDUSTRIES.flatMap(industry =>
 ))
 
 export const servicePaths = Object.keys(services).map((slug) => `/services/${slug}`)
-export const publicPaths = [...Object.keys(staticRoutes).filter(path => !['/admin','/december/track','/december/details','/payment/callback'].includes(path)), ...Object.keys(demoRoutes), ...Object.keys(previewRoutes), ...servicePaths]
+export const publicPaths = [...Object.keys(staticRoutes).filter(path => !['/admin','/december/track','/december/details','/payment/callback','/hire/video-packages-ng'].includes(path)), ...Object.keys(demoRoutes), ...Object.keys(previewRoutes), ...servicePaths]
 
 export function getSeoForPath(pathname) {
   const cleanPath = pathname === '/' ? '/' : pathname.replace(/\/$/, '')

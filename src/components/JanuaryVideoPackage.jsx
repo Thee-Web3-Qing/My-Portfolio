@@ -1,8 +1,10 @@
 import HireDirectContact from './HireDirectContact.jsx'
 import EditorialArrow from './EditorialArrow.jsx'
 import './JanuaryVideoPackage.css'
+import {NG_VIDEO_WHATSAPP,NG_VIDEO_PACKAGES,formatNaira} from '../data/ngVideoPackages.js'
+import NgVideoCheckout,{NgVideoBuy} from './NgVideoCheckout.jsx'
 
-const WHATSAPP_URL = 'https://wa.me/qr/RXOOOIDIHPHUD1?s=p'
+const WHATSAPP_URL = NG_VIDEO_WHATSAPP
 
 const packages = [
   {
@@ -60,22 +62,32 @@ const focus = {
   },
 }
 
-export default function JanuaryVideoPackage({ variant = 'all', proof = null }) {
+const nigeriaPackages = NG_VIDEO_PACKAGES.map(plan=>({
+  ...packages.find(p=>p.key===plan.key),
+  ...plan,
+  price:formatNaira(plan.amount),
+  period:plan.term,
+  volume:plan.key==='retainer'?'52 videos, one per week':plan.count+' finished videos',
+  ...(plan.key==='six'?{description:'Send your footage across six months for 24 edited, captioned short videos of up to 60 seconds.'}:{}),
+}))
+
+export default function JanuaryVideoPackage({ variant = 'all', proof = null, nigeria = false, reference = null }) {
   const offer = focus[variant]
-  const shownPackages = offer ? offer.keys.map((key) => packages.find((plan) => plan.key === key)) : packages
+  const shownPackages = offer ? offer.keys.map((key) => packages.find((plan) => plan.key === key)) : nigeria ? nigeriaPackages : packages
   const deliveryInput = variant === 'edit' ? 'Send your footage.' : variant === 'ai' ? 'Send your scripts.' : 'Share your footage or scripts.'
   return (
-    <section className="jan-video" id="january-video-pack" aria-labelledby="jan-video-title">
+    <section className={nigeria?'jan-video jan-video-ng':'jan-video'} id="january-video-pack" aria-labelledby="jan-video-title">
       <div className="jan-video-inner">
         <div className="jan-video-top">
           <div className="jan-video-lead">
-            <p className="jan-video-kicker"><span /> {offer?.header || 'January 2027 · Video packages'}</p>
+            <p className="jan-video-kicker"><span /> {offer?.header || (nigeria?'January 2027 · Nigeria':'January 2027 · Video packages')}</p>
             <h1 id="jan-video-title">{offer?.title || 'Build your brand.'} <em>{offer?.accent || 'Post consistently.'}</em></h1>
             <p>{offer?.intro || 'Building a personal brand or keeping your business visible? Get polished short-form videos you can post every week. The 12-video pack covers three months, with each finished video up to 60 seconds.'}</p>
-            <p className="jan-video-quick-price"><strong>{offer?.price || '$300 editing / $450 AI creation + editing'}</strong><span>{offer ? ' USD · 12 videos' : ' · 12 videos'}</span></p>
+            <p className="jan-video-quick-price"><strong>{offer?.price || (nigeria?'₦300,000 editing / ₦450,000 AI creation + editing':'$300 editing / $450 AI creation + editing')}</strong><span>{offer ? ' USD · 12 videos' : ' · 12 videos'}</span></p>
             <p>For businesses, agencies, creatives, educators and mentors. Use the videos to teach, share your work, promote an offer or announce something new.</p>
-            <div className="hire-service-actions"><a className="hire-action" href="#hire-enquiry">Enquire about a package <EditorialArrow /></a><a className="hire-text-action" href="#hire-proof">Watch the edits <EditorialArrow /></a></div>
-            <HireDirectContact whatsapp={WHATSAPP_URL} />
+            {nigeria&&<p role="note">Paystack test preview. No real payment is taken.</p>}
+            <div className="hire-service-actions"><a className="hire-action" href={nigeria?'#ng-video-plans':'#hire-enquiry'}>{nigeria?'Choose a package':'Enquire about a package'} <EditorialArrow /></a><a className="hire-text-action" href="#hire-proof">Watch the edits <EditorialArrow /></a></div>
+            {!nigeria&&<HireDirectContact whatsapp={WHATSAPP_URL} />}
           </div>
           <aside className="jan-video-preview" aria-label="Editing examples">
             <a href="#hire-proof" className="jan-video-preview-link">
@@ -87,34 +99,38 @@ export default function JanuaryVideoPackage({ variant = 'all', proof = null }) {
             </a>
           </aside>
         </div>
+        {nigeria&&<NgVideoCheckout reference={reference} />}
         {proof}
-        <div className="jan-video-options">
+        <div className="jan-video-options" id={nigeria?'ng-video-plans':undefined}>
           <div className="jan-video-section-label"><span>01</span><h2>Choose your package</h2></div>
           <div className="jan-video-grid">
-            {shownPackages.map(({key, label, price, period, volume, description}) => (
+            {shownPackages.map((plan) => {
+              const {key, label, price, period, volume, description}=plan
+              return (
               <article key={key} className={key === 'ai' ? 'jan-video-plan jan-video-plan-featured' : 'jan-video-plan'}>
                 <h3>{label}</h3>
                 <p className="jan-video-plan-price">{price}<small>{period && ` ${period}`}</small></p>
                 <strong>{volume}</strong>
                 <p>{description}</p>
+                {nigeria&&<NgVideoBuy plan={plan} />}
               </article>
-            ))}
+            )})}
           </div>
         </div>
         <div className="jan-video-process">
           <div className="jan-video-section-label"><span>02</span><h2>How it works</h2></div>
           <ol>
-            <li><strong>Tell me what you’re working on.</strong><span>Send an enquiry with your goals, audience and the package you want. If you have a deadline, include it.</span></li>
+            <li><strong>Tell me what you’re working on.</strong><span>{nigeria?'Choose your package, then use the confirmed checkout details to start a WhatsApp chat about your goals and timeline.':'Send an enquiry with your goals, audience and the package you want. If you have a deadline, include it.'}</span></li>
             <li><strong>{deliveryInput}</strong><span>Send your brand assets and examples you like so the edits look and feel like your brand.</span></li>
             <li><strong>Get videos ready to post.</strong><span>We’ll agree your delivery dates and send edited, captioned videos for your posting calendar.</span></li>
           </ol>
         </div>
-        <div className="jan-video-contact jan-video-contact-end">
+        {!nigeria&&<div className="jan-video-contact jan-video-contact-end">
           <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" aria-label="Open business WhatsApp for @qingthecreator_">
             <img src="/images/january-whatsapp-qr.png" width="116" height="116" loading="lazy" alt="QR code for Qing’s business WhatsApp" />
           </a>
           <div><strong>@qingthecreator_</strong><span>Prefer WhatsApp? Scan the code or tap it to chat.</span></div>
-        </div>
+        </div>}
       </div>
     </section>
   )

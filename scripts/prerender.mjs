@@ -112,9 +112,11 @@ for (const pathname of publicPaths) {
 // Rewriting to /index.html was returning NOT_FOUND on cleanUrls deployments.
 // Do not inject crawlable portfolio SEO content into admin, intake or payment screens.
 const privateUtilityPages=['/admin','/december/track','/december/details','/payment/callback']
+if(process.env.VERCEL_ENV!=='production')privateUtilityPages.push('/hire/video-packages-ng')
 for(const pathname of privateUtilityPages){
  const seo={...getSeoForPath(pathname),noindex:true}
- const html=cleanedTemplate.replace('</head>',buildHead(seo)+'\n  </head>')
+ const referrer=pathname==='/hire/video-packages-ng'?'<meta name="referrer" content="no-referrer" />':''
+ const html=cleanedTemplate.replace('</head>',buildHead(seo)+referrer+'\n  </head>')
  const output=outputPathForRoute(pathname)
  await mkdir(dirname(output),{recursive:true})
  await writeFile(output,html)
