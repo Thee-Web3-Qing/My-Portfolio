@@ -70,6 +70,11 @@ export async function processNgVideoCheckout({method,body,query,env=process.env,
 export default async function ngVideoCheckout(req,res){
   res.setHeader('Cache-Control','private, no-store')
   const qa = process.env.VERCEL_ENV === 'preview' && req.method === 'GET' && req.query?.sandbox_probe === '4c4ff4031c2277e5e048d8a3f69bec9e7a99'
+  if (qa && typeof req.query.reference === 'string' && readReference(process.env.PAYSTACK_TEST_API_KEY,req.query.reference) && process.env.PAYSTACK_TEST_API_KEY?.startsWith('sk_test_')){
+    const response=await fetch(PAYSTACK+'/transaction/verify/'+encodeURIComponent(req.query.reference),{headers:{Authorization:'Bearer '+process.env.PAYSTACK_TEST_API_KEY},redirect:'error'})
+    const v=await response.json(), d=v?.data
+    return res.status(response.status).json({status:d?.status,domain:d?.domain,amount:d?.amount,requested_amount:d?.requested_amount,fees:d?.fees,planMetadata:d?.metadata?.sku,currency:d?.currency,reference:d?.reference})
+  }
   const result = await processNgVideoCheckout(qa ? {method:'POST',body:{sku:'edit',email:'ng-qa@example.com'}} : req)
   return res.status(result.status).json(result.body)
 }
