@@ -111,8 +111,7 @@ for (const pathname of publicPaths) {
 // Private utility pages must be emitted as actual static entrypoints.
 // Rewriting to /index.html was returning NOT_FOUND on cleanUrls deployments.
 // Do not inject crawlable portfolio SEO content into admin, intake or payment screens.
-const privateUtilityPages=['/admin','/december/track','/december/details','/payment/callback']
-if(process.env.VERCEL_ENV!=='production')privateUtilityPages.push('/hire/video-packages-ng')
+const privateUtilityPages=['/admin','/december/track','/december/details','/payment/callback','/hire/video-packages-ng']
 for(const pathname of privateUtilityPages){
  const seo={...getSeoForPath(pathname),noindex:true}
  const referrer=pathname==='/hire/video-packages-ng'?'<meta name="referrer" content="no-referrer" />':''

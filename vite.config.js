@@ -3,6 +3,7 @@ import { defineConfig } from 'vite'
 
   export default defineConfig({
     plugins: [react()],
+    define: { __NG_VIDEO_LIVE__: JSON.stringify(process.env.VERCEL_ENV === 'production') },
     server: {
       allowedHosts: ['terminal.local'],
       proxy: {

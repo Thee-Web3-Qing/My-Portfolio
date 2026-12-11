@@ -2,7 +2,7 @@ import HireDirectContact from './HireDirectContact.jsx'
 import EditorialArrow from './EditorialArrow.jsx'
 import './JanuaryVideoPackage.css'
 import {NG_VIDEO_WHATSAPP,NG_VIDEO_PACKAGES,formatNaira} from '../data/ngVideoPackages.js'
-import NgVideoCheckout,{NgVideoBuy} from './NgVideoCheckout.jsx'
+import NgVideoCheckout,{NgVideoBuy,ngVideoLive} from './NgVideoCheckout.jsx'
 
 const WHATSAPP_URL = NG_VIDEO_WHATSAPP
 
@@ -85,7 +85,10 @@ export default function JanuaryVideoPackage({ variant = 'all', proof = null, nig
             <p>{offer?.intro || 'Building a personal brand or keeping your business visible? Get polished short-form videos you can post every week. The 12-video pack covers three months, with each finished video up to 60 seconds.'}</p>
             <p className="jan-video-quick-price"><strong>{offer?.price || (nigeria?'₦300,000 editing / ₦450,000 AI creation + editing':'$300 editing / $450 AI creation + editing')}</strong><span>{offer ? ' USD · 12 videos' : ' · 12 videos'}</span></p>
             <p>For businesses, agencies, creatives, educators and mentors. Use the videos to teach, share your work, promote an offer or announce something new.</p>
-            {nigeria&&<p role="note">Paystack test preview. No real payment is taken.</p>}
+            {nigeria&&<div role="note">
+              <p>{ngVideoLive?'Pay once in naira for the package you choose. No auto-renewal.':'Paystack test preview. No real payment is taken.'}</p>
+              <p>Paystack may add a processing fee; the exact total is shown before you pay.</p>
+            </div>}
             <div className="hire-service-actions"><a className="hire-action" href={nigeria?'#ng-video-plans':'#hire-enquiry'}>{nigeria?'Choose a package':'Enquire about a package'} <EditorialArrow /></a><a className="hire-text-action" href="#hire-proof">Watch the edits <EditorialArrow /></a></div>
             {!nigeria&&<HireDirectContact whatsapp={WHATSAPP_URL} />}
           </div>
