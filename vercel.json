@@ -41,6 +41,11 @@
   ],
   "redirects": [
     {
+      "source": "/ng",
+      "destination": "/hire/video-packages-ng",
+      "permanent": false
+    },
+    {
       "source": "/utm/instagram",
       "destination": "/hire/video-editing?utm_source=instagram&utm_medium=paid_social&utm_campaign=editing_us",
       "permanent": false
