@@ -268,6 +268,8 @@ export function getSeoForPath(pathname) {
 }
 
 export function buildSchema(seo) {
+  const { telephone: _privatePhone, ...personWithoutPhone } = basePerson
+  const person = seo.path === '/hire/video-packages-ng' ? personWithoutPhone : basePerson
   const pageUrl = `${SITE_URL}${seo.path === '/' ? '' : seo.path}`
   const website = {
     '@type': 'WebSite',
@@ -326,6 +328,6 @@ export function buildSchema(seo) {
 
   return {
     '@context': 'https://schema.org',
-    '@graph': [basePerson, website, page],
+    '@graph': [person, website, page],
   }
 }
