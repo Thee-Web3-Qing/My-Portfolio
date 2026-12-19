@@ -1,5 +1,6 @@
 import { createHash, randomBytes, timingSafeEqual } from 'node:crypto'
 import { db, configuredKey, safeMetadata } from './payments.js'
+import { getEditSamples } from './editSamples.js'
 const DIGEST=/^[a-f0-9]{64}$/
 const REF=/^QEDIT-[a-f0-9]{32}$/
 const TOKEN=/^[a-f0-9]{64}$/
@@ -44,14 +45,16 @@ export default async function paidEdit(req,res){
  try{
   if(b.action==='delivery')return res.status(200).json({worker:cfg.worker})
   if(b.action==='start'){
+   const sample=getEditSamples().find(s=>s.id===b.sampleId&&s.url)
+   if(!sample)return res.status(400).json({error:'Choose a watchable sample before ordering.'})
    const email=typeof b.email==='string'?b.email.trim().toLowerCase():''
    if(email.length>150||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||typeof b.fileSha!=='string'||!DIGEST.test(b.fileSha))return res.status(400).json({error:'Choose your footage and enter a valid email.'})
    // If the render service isn't ready, don't charge for an unavailable product.
    const health=await fetch(cfg.worker+'/healthz',{signal:AbortSignal.timeout(4500),redirect:'error'})
    if(!health.ok)return res.status(503).json({error:'The editor is temporarily offline. You haven’t been charged.'})
    const reference='QEDIT-'+randomBytes(16).toString('hex'), claim=randomBytes(32).toString('hex')
-   await sql`INSERT INTO qutline_edit_orders(reference,claim_hash,environment,email,amount_kobo,currency,file_sha)
-     VALUES(${reference},${hashText(claim)},${cfg.mode},${email},${cfg.amount},${cfg.currency},${b.fileSha})`
+   await sql`INSERT INTO qutline_edit_orders(reference,claim_hash,environment,email,amount_kobo,currency,file_sha,sample_id)
+     VALUES(${reference},${hashText(claim)},${cfg.mode},${email},${cfg.amount},${cfg.currency},${b.fileSha},${sample.id})`
    const t=await request('/transaction/initialize',{method:'POST',body:JSON.stringify({reference,email,currency:cfg.currency,amount:cfg.amount,
     callback_url:cfg.origin+'/edit?payment=return',metadata:{product:'qutline-single-edit'}})})
    const url=new URL(t.authorization_url)
@@ -68,7 +71,7 @@ export default async function paidEdit(req,res){
     if(!matchesPayment(t,order))return res.status(409).json({error:'This payment did not match the order. Contact Qing before paying again.'})
     await sql`UPDATE qutline_edit_orders SET status='paid',paid_at=now() WHERE reference=${b.reference} AND status='pending'`
    }
-   return res.status(200).json({paid:true,worker:cfg.worker,status:order.status==='pending'?'paid':order.status,fileSha:order.file_sha})
+   return res.status(200).json({paid:true,worker:cfg.worker,status:order.status==='pending'?'paid':order.status,fileSha:order.file_sha,sampleId:order.sample_id})
   }
   return res.status(400).json({error:'Unknown checkout action.'})
  }catch{return res.status(502).json({error:'Checkout could not be reached. If you already paid, don’t pay again. Retry verification.'})}

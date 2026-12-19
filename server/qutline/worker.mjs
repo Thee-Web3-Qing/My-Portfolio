@@ -9,7 +9,7 @@ import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
 import { neon } from '@neondatabase/serverless'
 import { chromium } from 'playwright'
-import { sanitizeSettings } from './validate.mjs'
+import { sanitizeStandardOrder } from './validate.mjs'
 
 const execute=promisify(execFile), cap=108*1024*1024
 const db=neon(process.env.DATABASE_URL)
@@ -124,7 +124,7 @@ const server=createServer(async(req,res)=>{
   const claim=/^Bearer ([a-f0-9]{64})$/.exec(req.headers.authorization||'')?.[1]
   if(!m||!claim)return json(res,403,{error:'This order could not be opened.'})
   const [,ref,resource]=m
-  const [order]=await db`SELECT claim_hash,file_sha,status,processing_at,ready_at FROM qutline_edit_orders WHERE reference=${ref} AND environment=${mode}`
+  const [order]=await db`SELECT claim_hash,file_sha,status,processing_at,ready_at,sample_id FROM qutline_edit_orders WHERE reference=${ref} AND environment=${mode}`
   const owner=order&&/^[a-f0-9]{64}$/.test(order.claim_hash)&&timingSafeEqual(Buffer.from(hash(claim),'hex'),Buffer.from(order.claim_hash,'hex'))
   const viaEmail=order&&secret&&req.method==='GET'&&resource&&order.status==='ready'&&
    Date.now()-new Date(order.ready_at).getTime()<24*60*60*1000&&timingSafeEqual(Buffer.from(delivery(ref),'hex'),Buffer.from(claim,'hex'))
@@ -168,7 +168,7 @@ const server=createServer(async(req,res)=>{
    if(hash(sourceBytes)!==order.file_sha)return json(res,409,{error:'Choose the same video you started this order with.'})
    const iso=sourceBytes.toString('ascii',4,8)==='ftyp', webm=sourceBytes.subarray(0,4).equals(Buffer.from([26,69,223,163]))
    if(!iso&&!webm)return json(res,415,{error:'Use a compatible MP4, MOV, or WebM clip.'})
-   const settings=sanitizeSettings(JSON.parse(cfg))
+   const settings=sanitizeStandardOrder(JSON.parse(cfg),order.sample_id)
    const rows=await db`UPDATE qutline_edit_orders SET status='processing',attempt_id=${attempt},processing_at=now()
     WHERE reference=${ref} AND environment=${mode} AND (status='paid' OR (status='processing' AND processing_at<now()-interval '15 minutes')) RETURNING reference`
    if(!rows.length)return json(res,409,{error:'This order already has a render in progress or ready.'})

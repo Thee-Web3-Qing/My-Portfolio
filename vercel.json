@@ -3,6 +3,10 @@
   "trailingSlash": false,
   "rewrites": [
     {
+      "source": "/api/edit-samples",
+      "destination": "/api/workflow?edit_samples=1"
+    },
+    {
       "source": "/api/edit-order",
       "destination": "/api/workflow?paid_edit=1"
     },

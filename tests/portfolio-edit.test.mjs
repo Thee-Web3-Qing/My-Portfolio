@@ -62,3 +62,24 @@ test('renderer accepts local raster assets and safe presets only',()=>{
  assert.equal(s.assets.length,1)
  assert.equal(s.assets[0].symbol,'✦')
 })
+
+import {getEditSamples} from '../api/_lib/editSamples.js'
+import {sanitizeStandardOrder} from '../server/qutline/validate.mjs'
+test('private reel links are isolated to the intended preview branch',()=>{
+ const config=JSON.stringify({'scene-warm':'https://drive.google.com/file/d/owner-file/view'})
+ const env={VERCEL_ENV:'preview',VERCEL_GIT_COMMIT_REF:'qutline-edit-studio',QUTLINE_PREVIEW_REELS:config}
+ assert.match(getEditSamples(env)[0].url,/owner-file/)
+ assert.equal(getEditSamples({...env,VERCEL_GIT_COMMIT_REF:'main'})[0].url,null)
+ assert.equal(getEditSamples({...env,VERCEL_ENV:'production',QUTLINE_PUBLIC_REELS:config})[0].url,null)
+ assert.match(getEditSamples({VERCEL_ENV:'production',QUTLINE_PUBLIC_REELS:JSON.stringify({'scene-warm':'https://www.youtube.com/shorts/example'})})[0].url,/youtube.com/)
+})
+test('a standard order uses the purchased sample, not browser-side custom styling or assets',()=>{
+ const payload={look:{id:'collage',ink:'#000000'},assets:[{id:'stamp',at:0}],cues:[{start:0,end:4,text:'My video editing tool'}],trim:true}
+ const a=sanitizeStandardOrder(payload,'scene-warm')
+ assert.equal(a.look.sample,'scene-warm');assert.equal(a.look.ink,'#fff0df')
+ assert.equal(a.look.entrance,'type');assert.equal(a.assets[0].symbol,'✦')
+ assert.equal(a.trim,false)
+ const b=sanitizeStandardOrder(payload,'piggy-blue')
+ assert.equal(b.look.entrance,'rise');assert.notEqual(b.look.font,b.look.emphasis)
+ assert.throws(()=>sanitizeStandardOrder(payload,'custom'))
+})

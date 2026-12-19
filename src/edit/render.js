@@ -41,7 +41,8 @@ export function drawLook(ctx,v,t,look,cues,art){
  const cue=cues.find(c=>t>=c.start&&t<c.end), index=cues.indexOf(cue)
  const visible=art.find(a=>t>=a.at&&t<a.at+2.75)
  if(visible){
-  const x=index%2===0?500:66,y=168
+  const side=look.artSide==='left'?(index%2?'right':'left'):(index%2?'left':'right')
+  const x=side==='right'?510:62,y=look.sample==='shuttlers-green'?250:168
   ctx.save();ctx.translate(x+70,y+70);ctx.rotate(look.id==='collage'?-.08:0)
   ctx.scale(Math.min(1,.84+(t-visible.at)*.8),Math.min(1,.84+(t-visible.at)*.8))
   ctx.fillStyle=visible.color||look.accent
@@ -54,20 +55,24 @@ export function drawLook(ctx,v,t,look,cues,art){
  const words=cue.text.split(/\s+/), groupSize=7, pages=Math.ceil(words.length/groupSize)
  const page=Math.min(pages-1,Math.floor((t-cue.start)/Math.max(.1,cue.end-cue.start)*pages))
  const group=words.slice(page*groupSize,(page+1)*groupSize), end=group.pop()||''
- const lead=group.join(' '), y=look.id==='startup'?1010:970
+ const lead=group.join(' '), y=look.sample==='scene-warm'?925:look.sample==='shuttlers-green'?985:look.id==='startup'?1010:970
  ctx.save()
  const reveal=Math.min(1,(t-cue.start)/.18)
  ctx.globalAlpha=.2+.8*reveal
- ctx.translate(look.id==='collage'?(1-reveal)*-65:0,(1-reveal)*26)
- ctx.textAlign='center';ctx.textBaseline='middle'
+ const side=look.placement==='side', left=!side||index%2===0
+ ctx.translate(look.id==='collage'||look.entrance==='slide'?(1-reveal)*-65:0,(1-reveal)*(look.entrance==='rise'?88:26))
+ ctx.textAlign=side?(left?'left':'right'):'center';ctx.textBaseline='middle'
  ctx.lineJoin='round';ctx.lineWidth=9;ctx.strokeStyle='#100b17dd'
- if(look.id!=='editorial'){
+ if(look.id!=='editorial'&&!look.sample){
   ctx.fillStyle=look.surface+'ef'
   ctx.beginPath();ctx.roundRect(44,y-55,632,160,look.id==='collage'?9:29);ctx.fill()
  }
- if(lead){ctx.font='700 52px "'+look.font+'"';ctx.strokeText(lead,W/2,y,600);ctx.fillStyle=look.ink;ctx.fillText(lead,W/2,y,600)}
+ const tx=side?(left?73:647):W/2
+ const shown=look.entrance==='type'?end.slice(0,Math.max(1,Math.ceil(end.length*Math.min(1,(t-cue.start)/.4)))):end
+ if(look.sample){ctx.shadowColor='#100b17';ctx.shadowBlur=16}
+ if(lead){ctx.font='700 52px "'+look.font+'"';ctx.strokeText(lead,tx,y,side?480:600);ctx.fillStyle=look.ink;ctx.fillText(lead,tx,y,side?480:600)}
  ctx.font=(look.id==='editorial'?'italic ':'')+'800 75px "'+look.emphasis+'"'
- ctx.strokeText(end,W/2,lead?y+63:y,600);ctx.fillStyle=look.accent;ctx.fillText(end,W/2,lead?y+63:y,600)
+ ctx.strokeText(shown,tx,lead?y+63:y,side?510:600);ctx.fillStyle=look.accent;ctx.fillText(shown,tx,lead?y+63:y,side?510:600)
  ctx.restore()
 }
 export async function renderFile(file,look,cues,art,trim,progress,signal) {

@@ -1,3 +1,4 @@
+import { getSample, standardArtwork } from '../../src/edit/samples.js'
 import { STYLES, FONTS, SHAPES } from '../../src/edit/settings.js'
 const cleanColor=x=>typeof x==='string'&&/^#[\da-f]{6}$/i.test(x)
 const time=x=>typeof x==='number'&&Number.isFinite(x)&&x>=0&&x<=90.25
@@ -21,4 +22,11 @@ export function sanitizeSettings(value){
   return shape?[{at:a.at,symbol:shape.symbol,color:shape.color}]:[]
  }):[]
  return {look,cues,assets,trim:selected.id!=='startup'&&value.trim===true}
+}
+
+export function sanitizeStandardOrder(raw,sampleId){
+ const sample=getSample(sampleId)
+ if(!sample)throw Error('This order has no valid sample.')
+ const normalized=sanitizeSettings({look:sample.look,cues:raw?.cues})
+ return {look:{...sample.look},cues:normalized.cues,assets:standardArtwork(normalized.cues),trim:false}
 }

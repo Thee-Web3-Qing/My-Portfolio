@@ -115,10 +115,10 @@ const staticRoutes = {
   },
   '/edit': {
     title: 'Qutline Video Editor | Qing The Creator',
-    description: 'Turn talking-head footage into a short-form edit. Pick a Qutline style, tune the type and colors, add artwork and export your video.',
+    description: 'Turn talking-head footage into a short-form edit. Watch recent edits, pick a sample look, and pay for one private video. Custom work is quoted separately.',
     label: 'Qutline video editor',
     heading: 'Your footage. Your finish.',
-    paragraphs: ['Choose Editorial, Creative Collage or Startup Editorial. Choose your footage, captions and visuals, then pay for one private render. No account required.'],
+    paragraphs: ['Choose a treatment from recent SceneStudio and Startup in 60 examples. Choose your footage, captions and visuals, then pay for one private render. No account required.'],
     type: 'WebApplication',
   },
   '/experience': {

@@ -14,3 +14,5 @@ CREATE TABLE IF NOT EXISTS public.qutline_edit_orders (
  ready_at timestamptz,
  created_at timestamptz NOT NULL DEFAULT now()
 );
+
+ALTER TABLE public.qutline_edit_orders ADD COLUMN IF NOT EXISTS sample_id text;
