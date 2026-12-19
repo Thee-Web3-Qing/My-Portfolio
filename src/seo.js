@@ -118,7 +118,7 @@ const staticRoutes = {
     description: 'Turn talking-head footage into a short-form edit. Pick a Qutline style, tune the type and colors, add artwork and export your video.',
     label: 'Qutline video editor',
     heading: 'Your footage. Your finish.',
-    paragraphs: ['Choose Editorial, Creative Collage or Startup Editorial. Add your footage, captions and visuals, then export directly from your browser.'],
+    paragraphs: ['Choose Editorial, Creative Collage or Startup Editorial. Choose your footage, captions and visuals, then pay for one private render. No account required.'],
     type: 'WebApplication',
   },
   '/experience': {

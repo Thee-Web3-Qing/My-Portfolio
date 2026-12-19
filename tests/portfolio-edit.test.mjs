@@ -30,3 +30,35 @@ test('artwork endpoint fails closed when disabled and rejects incorrect invites 
   await editArtwork({method:'POST',body:{invite:process.env.QUTLINE_ART_INVITE,brief:'A blue square',preset:'constructor'}},res);assert.equal(code,400)
  }finally{cfg.forEach((k,i)=>{if(old[i]===undefined)delete process.env[k];else process.env[k]=old[i]})}
 })
+
+import paidEdit, {matchesPayment,QUTLINE_PRICE_MINOR} from '../api/_lib/paidEdit.js'
+import {sanitizeSettings} from '../server/qutline/validate.mjs'
+
+test('per-video payment accepts exact verified NGN amount plus a valid provider fee only',()=>{
+ assert.equal(QUTLINE_PRICE_MINOR,3000000)
+ const order={reference:'QEDIT-sample',environment:'live',amount_kobo:QUTLINE_PRICE_MINOR,currency:'NGN',email:'buyer@example.com'}
+ const tx={status:'success',reference:order.reference,domain:'live',amount:QUTLINE_PRICE_MINOR,currency:'NGN',customer:{email:order.email},metadata:{product:'qutline-single-edit'}}
+ assert.equal(matchesPayment(tx,order),true)
+ assert.equal(matchesPayment({...tx,amount:QUTLINE_PRICE_MINOR+5000,requested_amount:QUTLINE_PRICE_MINOR,fees:5000},order),true)
+ for(const change of [{status:'failed'},{domain:'test'},{currency:'USD'},{reference:'another-order'},{amount:2000},{metadata:{product:'qing-workflow'}},{customer:{email:'other@example.com'}}]){
+  assert.equal(matchesPayment({...tx,...change},order),false)
+ }
+})
+
+test('checkout is off without the explicit live switch and renderer config',async()=>{
+ const result={};const response={setHeader(){},status(v){result.code=v;return this},json(v){result.body=v;return this}}
+ await paidEdit({method:'GET',headers:{host:'invalid.local'}},response)
+ assert.deepEqual(result,{code:200,body:{available:false,amountMinor:3000000,currency:'NGN'}})
+ await paidEdit({method:'POST',headers:{host:'invalid.local'},body:{action:'start'}},response)
+ assert.equal(result.code,503)
+})
+
+test('renderer accepts local raster assets and safe presets only',()=>{
+ const s=sanitizeSettings({look:{id:'startup',accent:'#aa4455',font:'Georgia',emphasis:'url(https://test.invalid)'},cues:[{start:0,end:1,text:'Caption'}],assets:[{id:'spark',at:2},{at:1,data:'https://test.invalid/source.png'}],trim:true})
+ assert.equal(s.look.accent,'#aa4455')
+ assert.equal(s.look.font,'Georgia')
+ assert.equal(s.look.emphasis,'Courier New')
+ assert.equal(s.trim,false)
+ assert.equal(s.assets.length,1)
+ assert.equal(s.assets[0].symbol,'✦')
+})

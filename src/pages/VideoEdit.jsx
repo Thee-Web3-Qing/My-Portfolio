@@ -1,18 +1,21 @@
 import { useEffect, useRef, useState } from 'react'
 import { FONTS,LIMIT,PALETTES,SHAPES,STYLES,parseSrt } from '../edit/settings.js'
-import { audioSamples, renderFile } from '../edit/render.js'
+import { audioSamples } from '../edit/render.js'
 import './VideoEdit.css'
 
 export default function VideoEdit(){
  const [look,setLook]=useState(STYLES[0]),[file,setFile]=useState(null),[video,setVideo]=useState(''),[duration,setDuration]=useState(0)
  const [cues,setCues]=useState([]),[assets,setAssets]=useState([]),[trim,setTrim]=useState(true),[error,setError]=useState(''),[note,setNote]=useState('')
- const [busy,setBusy]=useState(''),[progress,setProgress]=useState(0),[result,setResult]=useState(null)
+ const [busy,setBusy]=useState(''),[result,setResult]=useState(null)
  const [brief,setBrief]=useState(''),[invite,setInvite]=useState(''),[artAvailable,setArtAvailable]=useState(false)
+ const [deliverables,setDeliverables]=useState(null),[guestDownload,setGuestDownload]=useState(()=>{const m=/^#download=(QEDIT-[a-f0-9]{32}):([a-f0-9]{64})$/.exec(location.hash);return m?{reference:m[1],claim:m[2]}:null})
+ const [offer,setOffer]=useState(null),[email,setEmail]=useState(''),[order,setOrder]=useState(()=>{try{return JSON.parse(localStorage.getItem('qutline-paid-order-v1'))}catch{return null}}),[paid,setPaid]=useState(null)
  const job=useRef(null), clip=useRef(null), urls=useRef(new Set())
  const makeUrl=(item)=>{const u=URL.createObjectURL(item);urls.current.add(u);return u}
  const forget=(u)=>{if(u?.startsWith('blob:')){URL.revokeObjectURL(u);urls.current.delete(u)}}
  useEffect(()=>{
   const controller=new AbortController()
+  fetch('/api/edit-order',{signal:controller.signal}).then(r=>r.ok?r.json():null).then(j=>setOffer(j)).catch(()=>{})
   fetch('/api/edit-artwork',{signal:controller.signal}).then(r=>r.ok?r.json():null).then(j=>setArtAvailable(Boolean(j?.available))).catch(()=>{})
   return ()=>{controller.abort();job.current?.();urls.current.forEach(URL.revokeObjectURL)}
  },[])
@@ -73,18 +76,105 @@ export default function VideoEdit(){
   }catch(e){if(e.name!=='AbortError')setError(e.message);setNote('')}
   finally{setBusy('');job.current=null}
  }
- async function exportVideo(){
-  setError('');setNote('');setBusy('render');setProgress(0)
-  forget(result?.url);setResult(null);clip.current?.pause()
-  const controller=new AbortController()
-  job.current=()=>controller.abort()
+ const fromCheckout=new URLSearchParams(location.search).get('payment')==='return'
+ const digest=async f=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',await f.arrayBuffer()))].map(x=>x.toString(16).padStart(2,'0')).join('')
+ const callOrder=async(input,signal)=>{
+  const r=await fetch('/api/edit-order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(input),signal})
+  const j=await r.json().catch(()=>null)
+  if(!r.ok)throw Error(j?.error||'Checkout could not be reached.')
+  return j
+ }
+ function saveOrder(next){
+  setOrder(next)
+  try{if(next)localStorage.setItem('qutline-paid-order-v1',JSON.stringify(next));else localStorage.removeItem('qutline-paid-order-v1')}catch{}
+ }
+ async function startOrder(){
+  if(!file||!offer?.available)return
+  setBusy('order');setError('');setNote('Preparing your one-video checkout…')
+  const controller=new AbortController();job.current=()=>controller.abort()
   try{
-   const rendered=await renderFile(file,look,cues,assets,trim&&look.id!=='startup',setProgress,controller.signal)
-   setResult({url:makeUrl(rendered.blob),filename:'qutline-'+look.id+'.'+rendered.extension})
-   setNote('Your edit is ready to preview and download.')
-  }catch(err){if(err.name!=='AbortError')setError(err.message);else setNote('Export cancelled.')}
+   const fileSha=await digest(file)
+   const next=await callOrder({action:'start',email,fileSha},controller.signal)
+   saveOrder(next);setNote('Checkout is ready. Pay in the new tab, then return here and verify your payment.')
+  }catch(err){if(err.name!=='AbortError')setError(err.message);setNote('')}
   finally{setBusy('');job.current=null}
  }
+ async function downloadFrom(worker,record,signal){
+  const r=await fetch(worker+'/v1/jobs/'+encodeURIComponent(record.reference)+'/download',{headers:{Authorization:'Bearer '+record.claim},signal})
+  if(!r.ok){const info=await r.json().catch(()=>null);throw Error(info?.error||'The private download is temporarily unavailable.')}
+  forget(result?.url)
+  setResult({url:makeUrl(await r.blob()),filename:'qutline-edit.mp4'})
+  const art=await fetch(worker+'/v1/jobs/'+encodeURIComponent(record.reference)+'/artwork',{headers:{Authorization:'Bearer '+record.claim},signal}).catch(()=>null)
+  if(art?.ok){const j=await art.json();setDeliverables({worker,record,items:j.items||[]})}
+  else setDeliverables(null)
+  setNote('Your paid edit is ready to preview and download.')
+ }
+ async function openDelivery(){
+  if(!guestDownload)return
+  setBusy('order');setError('')
+  const controller=new AbortController();job.current=()=>controller.abort()
+  try{
+   const status=await callOrder({action:'delivery'},controller.signal)
+   await downloadFrom(status.worker,guestDownload,controller.signal)
+   setGuestDownload(null)
+   history.replaceState(null,'','/edit')
+  }catch(err){if(err.name!=='AbortError')setError(err.message)}
+  finally{setBusy('');job.current=null}
+ }
+ async function getDeliverable(index){
+  if(!deliverables)return
+  try{
+   const {worker,record,items}=deliverables
+   const r=await fetch(worker+'/v1/jobs/'+encodeURIComponent(record.reference)+'/artwork/'+index,{headers:{Authorization:'Bearer '+record.claim}})
+   if(!r.ok)throw Error('This artwork could not be downloaded.')
+   const u=makeUrl(await r.blob()),a=document.createElement('a');a.href=u;a.download=items[index];a.click();setTimeout(()=>forget(u),10000)
+  }catch(err){setError(err.message)}
+ }
+ async function verifyOrder(){
+  if(!order)return
+  setBusy('order');setError('');setNote('Checking payment with Paystack…')
+  const controller=new AbortController();job.current=()=>controller.abort()
+  try{
+   const result=await callOrder({action:'verify',reference:order.reference,claim:order.claim},controller.signal)
+   if(!result.paid){setNote('Payment is not confirmed yet. If you paid, verify again instead of starting another order.');return}
+   setPaid(result)
+   if(result.status==='ready')await downloadFrom(result.worker,order,controller.signal)
+   else setNote(result.status==='processing'?'This video is rendering. Check again in a moment.':'Payment confirmed. Start the render for this video.')
+  }catch(err){if(err.name!=='AbortError')setError(err.message);setNote('')}
+  finally{setBusy('');job.current=null}
+ }
+ const imageData=async (url)=>{const b=await (await fetch(url)).blob();return await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(b)})}
+ async function exportVideo(){
+  if(!paid||!file||!order)return
+  setError('');setNote('Checking your clip…');setBusy('render');clip.current?.pause()
+  const controller=new AbortController(), signal=controller.signal
+  job.current=()=>controller.abort()
+  try{
+   if(await digest(file)!==paid.fileSha)throw Error('Choose the same video you began this paid order with.')
+   const payload=[]
+   for(const a of assets)payload.push({id:a.id,at:a.at,...(a.url?{data:await imageData(a.url)}:{})})
+   const settings=JSON.stringify({look,cues,trim,assets:payload})
+   if(settings.length>10_500_000||payload.some(a=>a.data?.length>=3_000_000))throw Error('Choose smaller artwork for the paid render (up to about 2 MB per image).')
+   const form=new FormData();form.append('video',file);form.append('settings',settings)
+   const target=paid.worker+'/v1/jobs/'+encodeURIComponent(order.reference), headers={Authorization:'Bearer '+order.claim}
+   setNote('Sending your clip to the private render worker…')
+   let r=await fetch(target,{method:'POST',headers,body:form,signal})
+   if(!r.ok){const j=await r.json().catch(()=>null);throw Error(j?.error||'The render could not start. Verify this same order to retry.')}
+   setPaid({...paid,status:'processing'})
+   setNote('Your video is rendering. You can return to this order on the same device.')
+   for(let i=0;i<75;i++){
+    await new Promise(ok=>setTimeout(ok,4000));if(signal.aborted)return
+    r=await fetch(target,{headers,signal})
+    const j=await r.json().catch(()=>null)
+    if(!r.ok)throw Error(j?.error||'Could not check your render. Verify this same order to retry.')
+    if(j.status==='ready'){setPaid({...paid,status:'ready'});await downloadFrom(paid.worker,order,signal);return}
+    if(j.status==='paid'){setPaid({...paid,status:'paid'});throw Error('The render couldn’t finish. Retry with the same payment.')}
+   }
+   setNote('Your video is still rendering. Use Check order to retrieve it.')
+  }catch(err){if(err.name!=='AbortError'){setError(err.message);setNote('')}}
+  finally{setBusy('');job.current=null}
+ }
+ const price=offer?.amountMinor?new Intl.NumberFormat('en',{style:'currency',currency:offer.currency}).format(offer.amountMinor/100):''
  return <section className="qe" aria-label="Qutline editor">
   <header className="qe-hero">
    <div><p className="qe-kicker"><span/> QUTLINE STUDIO / BY QING</p><h1>Your footage.<br/><em>Your finish.</em></h1><p>Turn a talking-head clip into a short-form edit. Pick a style, make it yours, and download the cut.</p></div>
@@ -98,7 +188,7 @@ export default function VideoEdit(){
       <input type="file" aria-label="Upload video" accept="video/mp4,video/quicktime,video/webm,.mov,.m4v" disabled={!!busy} onChange={e=>{loadFile(e.target.files[0]);e.target.value=''}}/>
       <i aria-hidden="true">↑</i><strong>{file?.name||'Choose your video'}</strong><small>{duration?`${duration.toFixed(1)}s · Click to replace`:'Drop a clip or browse · 90 sec max · 100 MB'}</small>
      </label>
-     <p className="qe-help">Footage stays on this device. Auto-captions download a speech model, but don’t upload your audio.</p>
+     <p className="qe-help">Auto-captions run on this device. The clip goes to the private renderer only when you start a paid edit.</p>
     </section>
     <section className="qe-panel"><h2><span>02</span> Editing style</h2>
      <div className="qe-styles">{STYLES.map(s=><button type="button" key={s.id} className="qe-style" aria-pressed={look.id===s.id} disabled={!!busy} onClick={()=>setLook(s)}>
@@ -144,11 +234,20 @@ export default function VideoEdit(){
      </>}
     </div>
     <p className="qe-help">{result?'Rendered edit':video?'Original footage with a type preview. Export to see timed captions and motion.':'Style preview · your clip replaces this artwork'}</p>
-    {busy==='render'&&<progress aria-label="Export progress" value={progress} max="1"/>}
     {note&&<p role="status" className="qe-status">{note}</p>}
     {error&&<p role="alert" className="qe-error">{error}</p>}
-    {busy?<button onClick={()=>job.current?.()} className="qe-main">Cancel {busy==='render'?'export':busy==='art'?'artwork':'transcription'}</button>:result?<><a className="qe-main" href={result.url} download={result.filename}>Download edit ↓</a><button onClick={exportVideo} className="qe-again">Export again with current settings</button></>:<button className="qe-main" onClick={exportVideo} disabled={!duration}>Export video ↗</button>}
-    <p className="qe-help">720 × 1280 · MP4 where supported, otherwise WebM. Keep this tab open until the export finishes.</p>
+    {fromCheckout&&<p className="qe-help">Return to your original editor tab to verify payment and keep your selected assets.</p>}
+    {busy?<button onClick={()=>job.current?.()} className="qe-main">Stop {busy==='render'?'waiting':busy==='art'?'artwork':busy==='order'?'check':'transcription'}</button>:result?<><a className="qe-main" href={result.url} download={result.filename}>Download your MP4 ↓</a>{deliverables?.items.map((item,i)=><button key={item} className="qe-again" onClick={()=>getDeliverable(i)}>Download artwork {i+1} ↓</button>)}<button className="qe-again" onClick={()=>{forget(result.url);setResult(null);setPaid(null);saveOrder(null);setDeliverables(null);setNote('')}}>Start a new paid edit</button></>:guestDownload?<button className="qe-main" onClick={openDelivery}>Open private download ↓</button>:order?<>
+     {!paid&&order.checkout&&<a href={order.checkout} target="_blank" rel="noopener noreferrer" className="qe-main">Open Paystack checkout ↗</a>}
+     {paid?.status==='paid'&&<button className="qe-main" onClick={exportVideo} disabled={!duration}>Render this paid video ↗</button>}
+     <button className="qe-again" onClick={verifyOrder}>{paid?'Check order':'Verify my payment'} ↗</button>
+     <p className="qe-help">Order: {order.reference}. Keep this tab open to preserve your style and assets.</p>
+    </>:offer?.available?<form onSubmit={e=>{e.preventDefault();startOrder()}} className="qe-checkout">
+     <label>Receipt email<input type="email" required maxLength={150} value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com"/></label>
+     <button className="qe-main" type="submit" disabled={!duration}>Continue to payment · {price} ↗</button>
+     <p className="qe-help">One payment covers one video. Any provider processing fee is shown at checkout.</p>
+    </form>:<p className="qe-help">{price||'₦30,000'} per video. Checkout isn’t open yet; you can try the styling controls.</p>}
+    <p className="qe-help">Up to 90 seconds · 720 × 1280 MP4. Download your video and artwork promptly; files are temporary.</p>
    </aside>
   </div>
  </section>

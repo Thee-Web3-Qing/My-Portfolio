@@ -5,8 +5,10 @@ import { configuredKey, db, environment, initializePayment, makeReference } from
 // Standalone Nigeria video preview checkout shares this function slot, not workflow order logic.
 import ngVideoCheckout from './_lib/ngVideoCheckout.js'
 import editArtwork from './_lib/editArtwork.js'
+import paidEdit from './_lib/paidEdit.js'
 
 export default async function handler(req,res) {
+  if (req.query?.paid_edit === '1') return paidEdit(req,res)
   if (req.query?.edit_artwork === '1') return editArtwork(req,res)
   if (req.query?.ng_video_checkout === '1') return ngVideoCheckout(req,res)
   res.setHeader('Cache-Control','no-store')

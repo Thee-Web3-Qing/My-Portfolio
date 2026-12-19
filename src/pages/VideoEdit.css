@@ -17,3 +17,5 @@
 @media(max-width:360px){.qe h1{font-size:45px}.qe-style{padding:5px}.qe-style small{display:none}}
 
 .qe .qe-hero h1{color:var(--qe-cream)}.qe .qe-poster i{color:var(--preview-ink)}
+
+.qe-checkout label{font-weight:700;font-size:12px;display:grid;gap:5px}.qe-checkout input{width:100%;max-width:100%;background:white;border:1px solid var(--qe-line);border-radius:8px;padding:8px;color:inherit}
