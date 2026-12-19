@@ -89,7 +89,7 @@ export async function renderFile(file,look,cues,art,trim,progress,signal) {
   audio.createMediaElementSource(v).connect(dest)
   stream=canvas.captureStream(30)
   dest.stream.getAudioTracks().forEach(track=>stream.addTrack(track))
-  const formats=['video/mp4;codecs=avc1.42001E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm']
+  const formats=['video/mp4;codecs=avc1.42001E,mp4a.40.2','video/webm;codecs=vp9,opus','video/webm','video/mp4']
   const type=formats.find(x=>MediaRecorder.isTypeSupported(x))
   if(!type)throw Error('No compatible export format was found in this browser.')
   const selected=await Promise.all(art.map(async a=>{if(!a.url)return a;const img=new Image();img.src=a.url;try{await img.decode();return {...a,img}}catch{return null}}))

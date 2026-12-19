@@ -26,21 +26,22 @@ export default function VideoEdit(){
  }
  async function caption(){
   setError('');setBusy('caption');setNote('Preparing audio…')
-  let worker
+  let worker, timer
   let cancelled=false
-  job.current=()=>{cancelled=true;worker?.terminate();setBusy('');setNote('')}
+  job.current=()=>{cancelled=true;clearTimeout(timer);worker?.terminate();setBusy('');setNote('')}
   try{
    const audio=await audioSamples(file);if(cancelled)return
    worker=new Worker(new URL('../edit/transcribe.worker.js',import.meta.url),{type:'module'})
-   const ended=()=>{worker.terminate();if(!cancelled){setBusy('');job.current=null}}
+   const ended=()=>{clearTimeout(timer);worker.terminate();if(!cancelled){setBusy('');job.current=null}}
+   timer=setTimeout(()=>{setError('The speech model is taking too long to load. Import captions or try again on a faster connection.');setNote('');ended()},115000)
    worker.onmessage=({data})=>{
     if(cancelled)return
     if(data.note){setNote(data.note);return}
-    if(data.error)setError(data.error)
+    if(data.error){setError(data.error);setNote('')}
     else{setCues(data.cues);setNote(data.cues.length?`${data.cues.length} caption groups ready. Review them before exporting.`:'No speech was detected. Import captions if you need them.')}
     ended()
    }
-   worker.onerror=()=>{if(!cancelled)setError('Auto-captions failed. Try another browser or import an SRT.');ended()}
+   worker.onerror=()=>{if(!cancelled){setError('Auto-captions failed. Try another browser or import an SRT.');setNote('')}ended()}
    worker.postMessage({audio,duration},[audio.buffer])
   }catch(err){if(!cancelled){setError(err.message||'Could not read the sound track.');setBusy('');setNote('');job.current=null}}
  }
@@ -122,7 +123,7 @@ export default function VideoEdit(){
      <div className="qe-actions">{SHAPES.map(a=><button key={a.id} type="button" disabled={!!busy||assets.length>=12} onClick={()=>addAsset({...a,kind:'Studio library'})}>{a.symbol} {a.name}</button>)}
       <label className="qe-file">+ Add image<input aria-label="Add image" type="file" accept="image/png,image/jpeg,image/webp" disabled={!!busy||assets.length>=12} onChange={e=>{importImage(e.target.files[0]);e.target.value=''}}/></label></div>
      <details className="qe-gen"><summary>Generate an illustration</summary>
-      {artAvailable?<><p className="qe-help">Invite beta. Only your artwork brief goes to the image generator, not your footage.</p><label>What should the artwork show?<textarea rows="2" maxLength="400" value={brief} onChange={e=>setBrief(e.target.value)} placeholder="A paper-cut city rising from an open sketchbook"/></label><label>Invite code<input type="password" autoComplete="off" value={invite} onChange={e=>setInvite(e.target.value)}/></label><button onClick={generate} disabled={!!busy||brief.trim().length<5||!invite||assets.length>=12}>Generate artwork</button></>:<p className="qe-help">AI illustration isn’t enabled here yet. Add your own images or use the studio library.</p>}
+      {artAvailable?<><p className="qe-help">Invite beta. Only your artwork brief goes to the image generator, not your footage.</p><label>What should the artwork show?<textarea rows="2" maxLength="400" value={brief} onChange={e=>setBrief(e.target.value)} placeholder="A paper-cut city rising from an open sketchbook"/></label>{cues.length>0&&<button type="button" disabled={!!busy} onClick={()=>setBrief(cues[assets.length % cues.length].text)}>Use a line from the captions</button>}<label>Invite code<input type="password" autoComplete="off" value={invite} onChange={e=>setInvite(e.target.value)}/></label><button onClick={generate} disabled={!!busy||brief.trim().length<5||!invite||assets.length>=12}>Generate artwork</button></>:<p className="qe-help">AI illustration isn’t enabled here yet. Add your own images or use the studio library.</p>}
      </details>
      <div className="qe-tray"><h3>This edit’s asset tray <span>{assets.length}/12</span></h3>
       {assets.length===0?<p>No assets added yet.</p>:assets.map(a=><div key={a.key} className="qe-asset">

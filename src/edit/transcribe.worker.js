@@ -5,7 +5,7 @@ let model
 self.onmessage=async ({data})=>{
  try{
   self.postMessage({note:'Loading the on-device speech model…'})
-  model ||= pipeline('automatic-speech-recognition','onnx-community/whisper-tiny',{device:'wasm',dtype:'q8'})
+  model ||= pipeline('automatic-speech-recognition','onnx-community/whisper-tiny',{device:'wasm',dtype:'q8',revision:'ff4177021cc41f7db950912b73ea4fdf7d01d8e7'})
   let run
   try{run=await model}catch(error){model=null;throw error}
   self.postMessage({note:'Transcribing your clip on this device…'})
