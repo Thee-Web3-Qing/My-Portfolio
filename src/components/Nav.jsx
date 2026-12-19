@@ -8,13 +8,13 @@ import { useLocation } from 'react-router-dom'
     { to: '/hire', label: 'Hire Me' },
     { to: '/experience', label: 'Experience' },
     { to: '/class', label: 'Class' },
-    { to: '/workflow', label: 'Workflow' },
+    { to: '/edit', label: 'Edit Video' },
     { to: '/december', label: 'December Sale' },
   ]
   export default function Nav() {
     const [open, setOpen] = useState(false)
     const { pathname } = useLocation()
-    const visibleLinks = pathname === '/hire' || pathname.startsWith('/hire/') ? links.filter(link => link.to !== '/workflow') : links
+    const visibleLinks = pathname === '/hire' || pathname.startsWith('/hire/') ? links.filter(link => link.to !== '/edit') : links
     const section = pathname === '/' ? 'home' : pathname.startsWith('/products') ? 'products' : pathname.startsWith('/class') ? 'class' : pathname.startsWith('/experience') ? 'experience' : pathname.startsWith('/content') ? 'content' : pathname.startsWith('/december') ? 'december' : 'other'
     return (
       <header className={`portfolio-nav portfolio-nav-${section} sticky top-0 z-50 bg-paper/90 backdrop-blur border-b border-line`}>

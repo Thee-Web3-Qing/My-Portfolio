@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import DecemberTrafficTracker from './components/DecemberTrafficTracker.jsx'
   import Nav from './components/Nav.jsx'
@@ -17,7 +18,6 @@ import DecemberTrafficTracker from './components/DecemberTrafficTracker.jsx'
   import Hire from './pages/Hire.jsx'
   import Experience from './pages/Experience.jsx'
   import Class from './pages/Class.jsx'
-  import Workflow from './pages/Workflow.jsx'
   import Service from './pages/Service.jsx'
   import FashionPlatform from './pages/FashionPlatform.jsx'
   import FoodStorefront from './pages/FoodStorefront.jsx'
@@ -25,6 +25,8 @@ import DecemberTrafficTracker from './components/DecemberTrafficTracker.jsx'
   import IndustryStorefront from './pages/IndustryStorefront.jsx'
   import BeautyReferenceStorefront from './pages/BeautyReferenceStorefront.jsx'
   import EventsReferenceStorefront from './pages/EventsReferenceStorefront.jsx'
+
+  const VideoEdit = lazy(() => import('./pages/VideoEdit.jsx'))
 
   export default function App() {
     return (
@@ -69,7 +71,7 @@ import DecemberTrafficTracker from './components/DecemberTrafficTracker.jsx'
                   <Route path="/hire/:offer" element={<Hire />} />
                   <Route path="/experience" element={<Experience />} />
                   <Route path="/class" element={<Class />} />
-                  <Route path="/workflow" element={<Workflow />} />
+                  <Route path="/edit" element={<Suspense fallback={<p role="status">Loading Qutline Studio…</p>}><VideoEdit /></Suspense>} />
                   <Route path="/december" element={<December />} />
                   <Route path="/december/:industry/:stage?" element={<DecemberShortcut />} />
                   <Route path="/december/demo/:industry" element={<DecemberDemo />} />

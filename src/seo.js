@@ -113,13 +113,13 @@ const staticRoutes = {
     ],
     type: 'ContactPage',
   },
-  '/workflow': {
-    title: 'Creative AI Workflows | Qing The Creator',
-    description: 'Explore Qing’s four editing workflows for talking-head videos, motion illustrations, ads and documentary explainers, with secure Paystack checkout.',
-    label: 'Creative workflows',
-    heading: 'Creative workflows for video and motion.',
-    paragraphs: ['Choose Qutline for talking-head editing, Qutline Motion for animated illustrations, Qutline Launch for ads, or Qutline Vox for documentary explainers.', 'Pay securely through Paystack.'],
-    type: 'CollectionPage',
+  '/edit': {
+    title: 'Qutline Video Editor | Qing The Creator',
+    description: 'Turn talking-head footage into a short-form edit. Pick a Qutline style, tune the type and colors, add artwork and export your video.',
+    label: 'Qutline video editor',
+    heading: 'Your footage. Your finish.',
+    paragraphs: ['Choose Editorial, Creative Collage or Startup Editorial. Add your footage, captions and visuals, then export directly from your browser.'],
+    type: 'WebApplication',
   },
   '/experience': {
     title: 'Experience and Selected Recognition | Qing The Creator',

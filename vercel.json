@@ -3,6 +3,10 @@
   "trailingSlash": false,
   "rewrites": [
     {
+      "source": "/api/edit-artwork",
+      "destination": "/api/workflow?edit_artwork=1"
+    },
+    {
       "source": "/api/ng-video-checkout",
       "destination": "/api/workflow?ng_video_checkout=1"
     },
@@ -40,6 +44,11 @@
     }
   ],
   "redirects": [
+    {
+      "source": "/workflow",
+      "destination": "/edit",
+      "permanent": false
+    },
     {
       "source": "/ng",
       "destination": "/hire/video-packages-ng",
