@@ -3,6 +3,18 @@
   "trailingSlash": false,
   "rewrites": [
     {
+      "source": "/api/edit-samples",
+      "destination": "/api/workflow?edit_samples=1"
+    },
+    {
+      "source": "/api/edit-order",
+      "destination": "/api/workflow?paid_edit=1"
+    },
+    {
+      "source": "/api/edit-artwork",
+      "destination": "/api/workflow?edit_artwork=1"
+    },
+    {
       "source": "/api/ng-video-checkout",
       "destination": "/api/workflow?ng_video_checkout=1"
     },
@@ -40,6 +52,11 @@
     }
   ],
   "redirects": [
+    {
+      "source": "/workflow",
+      "destination": "/edit",
+      "permanent": false
+    },
     {
       "source": "/ng",
       "destination": "/hire/video-packages-ng",

@@ -39,7 +39,7 @@ export default function PaymentCallback(){
  },[data?.paid,data?.qutlineDeliveryRequired,data?.qutlineDeliverySent,reference,check])
  const isClass=data?.product==='qing-class'||reference.startsWith('QCLASS-')
  const isWorkflow=data?.product==='qing-workflow'||reference.startsWith('QWORK-')
- const back=isWorkflow?'/workflow':isClass?'/class':'/december'
+ const back=isWorkflow?'/edit':isClass?'/class':'/december'
  const saveRef=async()=>{try{await navigator.clipboard.writeText(reference);setCopied(true)}catch{setCopied(false)}}
  return <section className="dec-callback">
   <p className="dec-callback-kicker">QING THE CREATOR / PAYMENT STATUS</p>
@@ -60,7 +60,7 @@ export default function PaymentCallback(){
    {data?.paid&&isClass&&!data.welcomeEmailSent&&<button onClick={check} disabled={checking}>{checking?'Checking email…':'Check welcome email status ↗'}</button>}
    {data?.paid&&data.qutlineDeliveryRequired&&!data.qutlineDeliverySent&&<button onClick={check} disabled={checking}>{checking?'Checking delivery…':'Check skill email status ↗'}</button>}
    {!data?.paid&&<button onClick={check} disabled={checking}>{checking?'Checking status…':'Check payment status again ↗'}</button>}
-   <Link to={back}>Back to {isWorkflow?'workflows':isClass?'class registration':'December sale'} ↗</Link>
+   <Link to={back}>Back to {isWorkflow?'video editor':isClass?'class registration':'December sale'} ↗</Link>
    <a href={'mailto:qinglidah@gmail.com?subject='+encodeURIComponent('Paystack transaction '+reference)}>Contact Qing ↗</a>
   </div>
  </section>
