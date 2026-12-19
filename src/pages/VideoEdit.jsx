@@ -161,12 +161,13 @@ export default function VideoEdit(){
     <section className="qe-panel">
      <h2><span>01</span> Pick a recent edit</h2>
      <p className="qe-help">One editorial style, four real examples. The format you pick sets the typography, placement and motion. Your own footage replaces the sample footage.</p>
-     <div className="qe-samples">{SAMPLE_LOOKS.map(s=>{
+     <div className="qe-samples">{SAMPLE_LOOKS.map((s,index)=>{
+       const number=String(index+1).padStart(2,'0')
       const link=samples.find(x=>x.id===s.id)?.url
       return <article className="qe-sample" key={s.id} data-selected={selected.id===s.id}>
-       <div className="qe-sample-art" style={{background:s.look.surface,color:s.look.accent}}><span>QUTLINE / SAMPLE</span><em>{s.name}</em><i aria-hidden="true">✦</i></div>
+       <div className="qe-sample-art" style={{background:s.look.surface,color:s.look.accent}}><span>QUTLINE / SAMPLE</span><em>Sample {number}</em><i aria-hidden="true">✦</i></div>
        <div className="qe-sample-info"><strong>{s.label}</strong><p>{s.description}</p>
-       {link?<a href={link} target="_blank" rel="noopener noreferrer">Watch {s.name} ↗</a>:<small>Sample not available to watch</small>}
+       {link?<a href={link} target="_blank" rel="noopener noreferrer" aria-label={`Watch sample ${number}: ${s.name}`}>Watch sample ↗</a>:<small>Sample not available to watch</small>}
        <button type="button" aria-pressed={selected.id===s.id} onClick={()=>{setSampleId(s.id);setNote('')}} disabled={!!busy||!!order}>{selected.id===s.id?'Selected':'Use this look'}<span className="sr-only">: {s.name}</span></button></div>
       </article>
      })}</div>

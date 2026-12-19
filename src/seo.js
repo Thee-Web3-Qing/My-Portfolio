@@ -118,7 +118,7 @@ const staticRoutes = {
     description: 'Turn talking-head footage into a short-form edit. Watch recent edits, pick a sample look, and pay for one private video. Custom work is quoted separately.',
     label: 'Qutline video editor',
     heading: 'Your footage. Your finish.',
-    paragraphs: ['Choose a treatment from recent SceneStudio and Startup in 60 examples. Choose your footage, captions and visuals, then pay for one private render. No account required.'],
+    paragraphs: ['Choose a treatment from four editorial samples. Choose your footage, captions and visuals, then pay for one private render. No account required.'],
     type: 'WebApplication',
   },
   '/experience': {

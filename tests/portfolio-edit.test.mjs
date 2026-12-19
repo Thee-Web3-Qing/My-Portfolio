@@ -83,3 +83,10 @@ test('a standard order uses the purchased sample, not browser-side custom stylin
  assert.equal(b.look.entrance,'rise');assert.notEqual(b.look.font,b.look.emphasis)
  assert.throws(()=>sanitizeStandardOrder(payload,'custom'))
 })
+
+test('sample API labels describe edits without using client names',()=>{
+ const expected=['Warm Product Editorial','Cobalt Milestone Editorial','Green Founder Editorial','Route-led Editorial']
+ const samples=getEditSamples({})
+ assert.deepEqual(samples.map(s=>s.name),expected)
+ assert.deepEqual(samples.map(s=>s.label),expected)
+})
