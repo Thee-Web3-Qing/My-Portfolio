@@ -47,10 +47,14 @@ test('per-video payment accepts exact verified NGN amount plus a valid provider 
 
 test('checkout is off without the explicit live switch and renderer config',async()=>{
  const result={};const response={setHeader(){},status(v){result.code=v;return this},json(v){result.body=v;return this}}
- await paidEdit({method:'GET',headers:{host:'invalid.local'}},response)
- assert.deepEqual(result,{code:200,body:{available:false,amountMinor:3000000,currency:'NGN'}})
- await paidEdit({method:'POST',headers:{host:'invalid.local'},body:{action:'start'}},response)
- assert.equal(result.code,503)
+ const oldRef=process.env.VERCEL_GIT_COMMIT_REF
+ try{
+  process.env.VERCEL_GIT_COMMIT_REF='ordinary-preview'
+  await paidEdit({method:'GET',headers:{host:'invalid.local'}},response)
+  assert.deepEqual(result,{code:200,body:{available:false,amountMinor:3000000,currency:'NGN'}})
+  await paidEdit({method:'POST',headers:{host:'invalid.local'},body:{action:'start'}},response)
+  assert.equal(result.code,503)
+ }finally{if(oldRef===undefined)delete process.env.VERCEL_GIT_COMMIT_REF;else process.env.VERCEL_GIT_COMMIT_REF=oldRef}
 })
 
 test('renderer accepts local raster assets and safe presets only',()=>{
@@ -102,5 +106,8 @@ test('browser-proof preview cannot initialize checkout or deliver a paid order',
   for(const action of ['start','verify','delivery']){
    await paidEdit({method:'POST',body:{action}},res);assert.equal(result.code,503)
   }
+  process.env.VERCEL_ENV='production'
+  await paidEdit({method:'GET'},res);assert.deepEqual(result,{code:200,body:{available:false,amountMinor:3000000,currency:'NGN'}})
+  await paidEdit({method:'POST',body:{action:'start'}},res);assert.equal(result.code,503)
  }finally{keys.forEach((k,i)=>{if(old[i]===undefined)delete process.env[k];else process.env[k]=old[i]})}
 })
