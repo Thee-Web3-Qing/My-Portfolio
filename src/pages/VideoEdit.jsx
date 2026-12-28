@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { LIMIT,parseSrt } from '../edit/settings.js'
 import { SAMPLE_LOOKS,getSample } from '../edit/samples.js'
-import { audioSamples } from '../edit/render.js'
+import { audioSamples,renderFile } from '../edit/render.js'
 import './VideoEdit.css'
 
 export default function VideoEdit(){
@@ -10,7 +10,8 @@ export default function VideoEdit(){
  const [busy,setBusy]=useState(''),[result,setResult]=useState(null)
  const [deliverables,setDeliverables]=useState(null),[guestDownload,setGuestDownload]=useState(()=>{const m=/^#download=(QEDIT-[a-f0-9]{32}):([a-f0-9]{64})$/.exec(location.hash);return m?{reference:m[1],claim:m[2]}:null})
  const [offer,setOffer]=useState(null),[email,setEmail]=useState(''),[order,setOrder]=useState(()=>{try{return JSON.parse(localStorage.getItem('qutline-paid-order-v1'))}catch{return null}}),[paid,setPaid]=useState(null)
- const selected=getSample(paid?.sampleId)||getSample(order?.sampleId)||getSample(sampleId), look=selected.look
+ const localDemo=offer?.localDemo===true
+ const selected=localDemo?getSample(sampleId):(getSample(paid?.sampleId)||getSample(order?.sampleId)||getSample(sampleId)), look=selected.look
  const watchable=samples.some(s=>s.id===selected.id&&s.url)
  const job=useRef(null), clip=useRef(null), urls=useRef(new Set())
  const makeUrl=(item)=>{const u=URL.createObjectURL(item);urls.current.add(u);return u}
@@ -123,6 +124,20 @@ export default function VideoEdit(){
   }catch(err){if(err.name!=='AbortError')setError(err.message);setNote('')}
   finally{setBusy('');job.current=null}
  }
+ async function renderLocalDemo(){
+  if(!localDemo||!file||!duration||!cues.length||busy)return
+  setError('');setNote('Rendering locally…');setBusy('render');clip.current?.pause()
+  const controller=new AbortController()
+  job.current=()=>controller.abort()
+  try{
+   const {blob,extension}=await renderFile(file,look,cues,[],false,p=>setNote('Rendering locally '+Math.round(p*100)+'%'),controller.signal)
+   if(controller.signal.aborted)return
+   forget(result?.url)
+   setResult({url:makeUrl(blob),filename:'qutline-local-preview.'+extension})
+   setNote('Local preview ready. No payment or upload was made.')
+  }catch(err){if(err.name!=='AbortError'){setError(err.message);setNote('')}}
+  finally{setBusy('');job.current=null}
+ }
  async function exportVideo(){
   if(!paid||!file||!order)return
   setError('');setNote('Checking your clip…');setBusy('render');clip.current?.pause()
@@ -168,7 +183,7 @@ export default function VideoEdit(){
        <div className="qe-sample-art" style={{background:s.look.surface,color:s.look.accent}}><span>QUTLINE / SAMPLE</span><em>Sample {number}</em><i aria-hidden="true">✦</i></div>
        <div className="qe-sample-info"><strong>{s.label}</strong><p>{s.description}</p>
        {link?<a href={link} target="_blank" rel="noopener noreferrer" aria-label={`Watch sample ${number}: ${s.name}`}>Watch sample ↗</a>:<small>Sample not available to watch</small>}
-       <button type="button" aria-pressed={selected.id===s.id} onClick={()=>{setSampleId(s.id);setNote('')}} disabled={!!busy||!!order}>{selected.id===s.id?'Selected':'Use this look'}<span className="sr-only">: {s.name}</span></button></div>
+       <button type="button" aria-pressed={selected.id===s.id} onClick={()=>{setSampleId(s.id);setNote('')}} disabled={!!busy||(!localDemo&&!!order)}>{selected.id===s.id?'Selected':'Use this look'}<span className="sr-only">: {s.name}</span></button></div>
       </article>
      })}</div>
     </section>
@@ -178,7 +193,7 @@ export default function VideoEdit(){
       <input type="file" aria-label="Upload video" accept="video/mp4,video/quicktime,video/webm,.mov,.m4v" disabled={!!busy} onChange={e=>{loadFile(e.target.files[0]);e.target.value=''}}/>
       <i aria-hidden="true">↑</i><strong>{file?.name||'Choose your video'}</strong><small>{duration?`${duration.toFixed(1)}s · Click to replace`:'Drop a clip or browse · 90 sec max · 100 MB'}</small>
      </label>
-     <p className="qe-help">Auto-captions run on this device. The clip goes to the private renderer only when you start a paid edit.</p>
+     <p className="qe-help">Auto-captions run on this device. {localDemo?'Local demo: the clip stays on your device.':'The clip goes to the private renderer only when you start a paid edit.'}</p>
     </section>
     <section className="qe-panel"><h2><span>03</span> Check the words</h2>
      <div className="qe-actions"><button onClick={caption} disabled={!duration||!!busy}>Auto-caption</button><label className="qe-file">Import SRT / VTT <input type="file" aria-label="Import captions" accept=".srt,.vtt" disabled={!!busy} onChange={e=>{importCaptions(e.target.files[0]);e.target.value=''}}/></label></div>
@@ -205,7 +220,7 @@ export default function VideoEdit(){
     {note&&<p role="status" className="qe-status">{note}</p>}
     {error&&<p role="alert" className="qe-error">{error}</p>}
     {fromCheckout&&<p className="qe-help">Return to your original editor tab to verify payment and keep your selected sample.</p>}
-    {busy?<button onClick={()=>job.current?.()} className="qe-main">Stop {busy==='render'?'waiting':busy==='art'?'artwork':busy==='order'?'check':'transcription'}</button>:result?<><a className="qe-main" href={result.url} download={result.filename}>Download your MP4 ↓</a>{deliverables?.items.map((item,i)=><button key={item} className="qe-again" onClick={()=>getDeliverable(i)}>Download artwork {i+1} ↓</button>)}<button className="qe-again" onClick={()=>{forget(result.url);setResult(null);setPaid(null);saveOrder(null);setDeliverables(null);setNote('')}}>Start a new paid edit</button></>:guestDownload?<button className="qe-main" onClick={openDelivery}>Open private download ↓</button>:order?<>
+    {busy?<button onClick={()=>job.current?.()} className="qe-main">Stop {busy==='render'?'waiting':busy==='art'?'artwork':busy==='order'?'check':'transcription'}</button>:result?<><a className="qe-main" href={result.url} download={result.filename}>Download {result.filename?.endsWith('.webm')?'WebM':'MP4'} ↓</a>{deliverables?.items.map((item,i)=><button key={item} className="qe-again" onClick={()=>getDeliverable(i)}>Download artwork {i+1} ↓</button>)}<button className="qe-again" onClick={()=>{forget(result.url);setResult(null);if(!localDemo){setPaid(null);saveOrder(null);setDeliverables(null)}setNote('')}}>{localDemo?'Render another demo':'Start a new paid edit'}</button></>:localDemo?<><button className="qe-main" onClick={renderLocalDemo} disabled={!duration||!cues.length}>Test local render ↗</button><p className="qe-help">Private technical preview only. No payment, hosted renderer, or permanent file delivery. Use your own test footage and captions. MP4 or WebM depends on your browser.</p></>:guestDownload?<button className="qe-main" onClick={openDelivery}>Open private download ↓</button>:order?<>
      {!paid&&order.checkout&&<a href={order.checkout} target="_blank" rel="noopener noreferrer" className="qe-main">Open Paystack checkout ↗</a>}
      {paid?.status==='paid'&&<button className="qe-main" onClick={exportVideo} disabled={!duration}>Render this paid video ↗</button>}
      <button className="qe-again" onClick={verifyOrder}>{paid?'Check order':'Verify my payment'} ↗</button>
@@ -215,7 +230,7 @@ export default function VideoEdit(){
      <button className="qe-main" type="submit" disabled={!duration||!watchable||!cues.length}>Continue to payment · {price} ↗</button>
      <p className="qe-help">One payment covers one video. Any provider processing fee is shown at checkout.</p>
     </form>:<p className="qe-help">{price||'₦30,000'} per video. Checkout isn’t open yet; you can compare the samples.</p>}
-    <p className="qe-help">Up to 90 seconds · 720 × 1280 MP4. Download promptly; files are temporary.</p>
+    <p className="qe-help">{localDemo?'Up to 90 seconds · 720 × 1280 MP4 or WebM · keep this tab open while rendering.':'Up to 90 seconds · 720 × 1280 MP4. Download promptly; files are temporary.'}</p>
    </aside>
   </div>
  </section>

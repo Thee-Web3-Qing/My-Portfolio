@@ -30,6 +30,11 @@ function options(env,headers){
 export default async function paidEdit(req,res){
  res.setHeader('Cache-Control','private, no-store')
  res.setHeader('Referrer-Policy','no-referrer')
+ // Private preview experiment: never initialize Paystack or touch orders in this branch.
+ if(process.env.VERCEL_GIT_COMMIT_REF==='qutline-browser-proof'){
+  if(req.method==='GET')return res.status(200).json({available:false,amountMinor:QUTLINE_PRICE_MINOR,currency:'NGN',...(process.env.VERCEL_ENV==='preview'?{localDemo:true}:{})})
+  return res.status(503).json({error:'Payments are disabled in the local-render preview.'})
+ }
  const cfg=options(process.env,req.headers)
  if(req.method==='GET')return res.status(200).json(cfg.enabled?{available:true,amountMinor:cfg.amount,currency:cfg.currency}:{available:false,amountMinor:QUTLINE_PRICE_MINOR,currency:'NGN'})
  if(req.method!=='POST')return res.status(405).json({error:'Method not allowed.'})

@@ -90,3 +90,17 @@ test('sample API labels describe edits without using client names',()=>{
  assert.deepEqual(samples.map(s=>s.name),expected)
  assert.deepEqual(samples.map(s=>s.label),expected)
 })
+
+test('browser-proof preview cannot initialize checkout or deliver a paid order',async()=>{
+ const keys=['VERCEL_ENV','VERCEL_GIT_COMMIT_REF']
+ const old=keys.map(k=>process.env[k])
+ const result={};const res={setHeader(){},status(v){result.code=v;return this},json(v){result.body=v;return this}}
+ try{
+  process.env.VERCEL_ENV='preview';process.env.VERCEL_GIT_COMMIT_REF='qutline-browser-proof'
+  await paidEdit({method:'GET'},res)
+  assert.deepEqual(result,{code:200,body:{available:false,amountMinor:3000000,currency:'NGN',localDemo:true}})
+  for(const action of ['start','verify','delivery']){
+   await paidEdit({method:'POST',body:{action}},res);assert.equal(result.code,503)
+  }
+ }finally{keys.forEach((k,i)=>{if(old[i]===undefined)delete process.env[k];else process.env[k]=old[i]})}
+})
