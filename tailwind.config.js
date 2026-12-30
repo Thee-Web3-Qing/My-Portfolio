@@ -4,13 +4,13 @@ export default {
   theme: {
     extend: {
       colors: {
-        paper: '#FAF6EF',
-        ink: '#16161D',
-        electric: '#6E5BFF',
-        coral: '#FF6A4D',
-        lime: '#D6FF3F',
-        mid: '#8A8A99',
-        line: '#E4DECF',
+        paper: '#FFFFFF',
+        ink: '#262626',
+        electric: '#C90D20',
+        coral: '#C90D20',
+        lime: '#E5E5E5',
+        mid: '#777777',
+        line: '#E4E4E4',
       },
       fontFamily: {
         display: ['"Bricolage Grotesque"', 'sans-serif'],

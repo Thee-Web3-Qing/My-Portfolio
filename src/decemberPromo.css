@@ -10,7 +10,7 @@
   color:#ff7276;font:800 .66rem 'Space Mono',monospace;letter-spacing:.06em;
   white-space:nowrap;text-transform:uppercase;
 }
-.editorial-december-banner p {margin:0;color:#e7dfda;font:400 .83rem/1.5 Inter,sans-serif;}
+.editorial-december-banner p {margin:0;color:#e0e0e0;font:400 .83rem/1.5 Inter,sans-serif;}
 .editorial-december-banner p strong {color:white;font-weight:700;}
 .editorial-december-banner .editorial-december-button {
   display:inline-flex;align-items:center;justify-content:space-between;gap:17px;
@@ -22,7 +22,7 @@
 
 /* The December page's site navigation is the same editorial header as Home, Hire and Products. */
 .portfolio-clay:has(.december-page) .portfolio-nav {
-  background:rgba(251,248,242,.94);
+  background:rgba(255,255,255,.94);
   border-color:rgba(17,17,17,.1);
   box-shadow:none;
 }
@@ -49,7 +49,7 @@
 .portfolio-clay .portfolio-nav-link.portfolio-nav-december,
 .portfolio-clay:has(.editorial-home) .portfolio-nav-link.portfolio-nav-december,
 .portfolio-clay:has(.december-page) .portfolio-nav-link.portfolio-nav-december {
-  background:#fff0ef!important;color:#f01820!important;border:1px solid #f01820;
+  background:#f8f8f8!important;color:#f01820!important;border:1px solid #f01820;
   box-shadow:none;font-weight:800;
 }
 .portfolio-clay .portfolio-nav-link.portfolio-nav-december[aria-current="page"],
