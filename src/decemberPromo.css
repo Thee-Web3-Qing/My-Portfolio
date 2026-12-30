@@ -7,14 +7,14 @@
 }
 .editorial-december-banner > div {display:flex;align-items:center;gap:24px;flex-wrap:wrap;}
 .editorial-december-banner .editorial-december-tag {
-  color:#ff7276;font:800 .66rem 'Space Mono',monospace;letter-spacing:.06em;
+  color:#909090;font:800 .66rem 'Space Mono',monospace;letter-spacing:.06em;
   white-space:nowrap;text-transform:uppercase;
 }
 .editorial-december-banner p {margin:0;color:#e7dfda;font:400 .83rem/1.5 Inter,sans-serif;}
 .editorial-december-banner p strong {color:white;font-weight:700;}
 .editorial-december-banner .editorial-december-button {
   display:inline-flex;align-items:center;justify-content:space-between;gap:17px;
-  padding:13px 20px;border-radius:999px;background:#f01820;color:white;flex:none;
+  padding:13px 20px;border-radius:999px;background:#464646;color:white;flex:none;
   font:800 .68rem/1 'Space Mono',monospace;text-transform:uppercase;letter-spacing:.03em;
   transition:transform .2s ease;
 }
@@ -33,7 +33,7 @@
 .portfolio-clay:has(.december-page) .portfolio-brand {
   justify-self:start;font-family:Georgia,'Times New Roman',serif;font-size:1.35rem;
 }
-.portfolio-clay:has(.december-page) .portfolio-brand .text-electric {color:#f01820;}
+.portfolio-clay:has(.december-page) .portfolio-brand .text-electric {color:#464646;}
 .portfolio-clay:has(.december-page) .portfolio-desktop-nav {
   justify-self:center;border:0;background:transparent;box-shadow:none;
 }
@@ -44,17 +44,17 @@
 }
 .portfolio-clay:has(.december-page) .portfolio-nav-cta {
   justify-self:end;align-items:center;gap:.85rem;padding:.75rem 1.3rem;border-radius:999px;
-  background:#f01820;color:white;font-size:.78rem;font-weight:700;
+  background:#464646;color:white;font-size:.78rem;font-weight:700;
 }
 .portfolio-clay .portfolio-nav-link.portfolio-nav-december,
 .portfolio-clay:has(.editorial-home) .portfolio-nav-link.portfolio-nav-december,
 .portfolio-clay:has(.december-page) .portfolio-nav-link.portfolio-nav-december {
-  background:#fff0ef!important;color:#f01820!important;border:1px solid #f01820;
+  background:#f3f3f3!important;color:#464646!important;border:1px solid #464646;
   box-shadow:none;font-weight:800;
 }
 .portfolio-clay .portfolio-nav-link.portfolio-nav-december[aria-current="page"],
 .portfolio-clay:has(.december-page) .portfolio-nav-link.portfolio-nav-december[aria-current="page"] {
-  background:#f01820!important;color:#fff!important;
+  background:#464646!important;color:#fff!important;
 }
 @media (min-width:901px) and (max-width:1240px) {
   .portfolio-clay .portfolio-desktop-nav {gap:0;}

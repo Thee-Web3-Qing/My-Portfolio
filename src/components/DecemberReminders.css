@@ -5,7 +5,7 @@
 .dec-reminder-email{width:min(100%,380px);display:grid;gap:6px;font-size:.8rem;font-weight:700}
 .dec-reminder-email input{width:100%;min-width:0;padding:11px;border:1px solid #d8d2ca;border-radius:9px;background:white;color:#111;font:inherit}
 .dec-reminder-consent{display:flex;align-items:flex-start;gap:9px;max-width:49ch;font-size:.79rem;line-height:1.5}
-.dec-reminder-consent input{width:1rem;height:1rem;accent-color:#e51c24;flex:none;margin-top:2px}
+.dec-reminder-consent input{width:1rem;height:1rem;accent-color:#474747;flex:none;margin-top:2px}
 .da-reminder{margin:24px 0;padding:clamp(16px,3vw,28px);background:#fffefa;border:1px solid #e3d9cc;border-radius:16px;color:#251e19}
 .da-reminder h2{font:700 clamp(1.55rem,3vw,2rem)/1.1 Georgia,serif;margin:4px 0 8px}
 .da-reminder p,.da-reminder small{font-size:.84rem;line-height:1.45}

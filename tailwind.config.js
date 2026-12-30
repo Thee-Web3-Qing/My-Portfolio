@@ -7,7 +7,7 @@ export default {
         paper: '#FAF6EF',
         ink: '#16161D',
         electric: '#6E5BFF',
-        coral: '#FF6A4D',
+        coral: '#888888',
         lime: '#D6FF3F',
         mid: '#8A8A99',
         line: '#E4DECF',

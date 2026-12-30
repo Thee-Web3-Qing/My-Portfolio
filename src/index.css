@@ -64,12 +64,12 @@ a:focus-visible, button:focus-visible {
 
 .class-page {
   --class-black: #090909;
-  --class-red: #d20b1c;
+  --class-red: #373737;
   --class-cream: #f5eddf;
   background:
-    linear-gradient(rgba(210, 11, 28, 0.09) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(210, 11, 28, 0.09) 1px, transparent 1px),
-    radial-gradient(circle at 82% 12%, rgba(210, 11, 28, 0.2), transparent 28%),
+    linear-gradient(rgba(55,55,55, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(55,55,55, 0.09) 1px, transparent 1px),
+    radial-gradient(circle at 82% 12%, rgba(55,55,55, 0.2), transparent 28%),
     var(--class-black);
   background-size: 72px 72px, 72px 72px, auto, auto;
   color: var(--class-cream);
@@ -97,8 +97,8 @@ a:focus-visible, button:focus-visible {
 }
 
 .class-field:focus {
-  border-color: #d20b1c;
-  box-shadow: 0 0 0 3px rgba(210, 11, 28, 0.18);
+  border-color: #373737;
+  box-shadow: 0 0 0 3px rgba(55,55,55, 0.18);
 }
 
 .class-field::placeholder {
