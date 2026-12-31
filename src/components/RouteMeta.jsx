@@ -28,11 +28,11 @@ export default function RouteMeta() {
     setMeta('property', 'og:title', seo.title)
     setMeta('property', 'og:description', seo.description)
     setMeta('property', 'og:url', canonicalUrl)
-    setMeta('property', 'og:image', SOCIAL_IMAGE)
+    setMeta('property', 'og:image', seo.image || SOCIAL_IMAGE)
     setMeta('name', 'twitter:card', 'summary_large_image')
     setMeta('name', 'twitter:title', seo.title)
     setMeta('name', 'twitter:description', seo.description)
-    setMeta('name', 'twitter:image', SOCIAL_IMAGE)
+    setMeta('name', 'twitter:image', seo.image || SOCIAL_IMAGE)
 
     let canonical = document.head.querySelector('link[rel="canonical"]')
     if (!canonical) {

@@ -1,6 +1,6 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
-import { buildSchema, getSeoForPath, publicPaths, SITE_URL, SOCIAL_IMAGE } from '../src/seo.js'
+import { buildSchema, getSeoForPath, publicPaths, SITE_URL, SOCIAL_IMAGE, PERSON_IMAGE_PATH, PERSON_IMAGE_ALT } from '../src/seo.js'
 import { fashionInventory, fashionLooks } from '../src/pages/fashionInventory.js'
 import { giftProducts, giftBrands } from '../src/pages/giftStoreData.js'
 import { allPaths as industryPaths,storeData as industryData,getBrand as getIndustryBrand } from '../src/pages/industryStoreData.js'
@@ -57,11 +57,11 @@ function buildHead(seo) {
     <meta property="og:title" content="${escapeHtml(seo.title)}" />
     <meta property="og:description" content="${escapeHtml(seo.description)}" />
     <meta property="og:url" content="${canonicalUrl}" />
-    <meta property="og:image" content="${SOCIAL_IMAGE}" />
+    <meta property="og:image" content="${seo.image || SOCIAL_IMAGE}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${escapeHtml(seo.title)}" />
     <meta name="twitter:description" content="${escapeHtml(seo.description)}" />
-    <meta name="twitter:image" content="${SOCIAL_IMAGE}" />
+    <meta name="twitter:image" content="${seo.image || SOCIAL_IMAGE}" />
     <script type="application/ld+json" data-qing-schema>${schema}</script>`
 }
 
@@ -80,6 +80,7 @@ function buildCrawlableContent(seo) {
   return `<main data-prerendered-content>
       <p>Qing The Creator portfolio</p>
       <h1>${escapeHtml(seo.heading)}</h1>
+      ${seo.path === '/' ? `<figure><img src="${PERSON_IMAGE_PATH}" alt="${escapeHtml(PERSON_IMAGE_ALT)}" width="256" height="316" fetchpriority="high" /><figcaption>Giwa Oluwasheedah (QingTheCreator)</figcaption></figure>` : ''}
       ${seo.paragraphs.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join('')}
       ${serviceDetails}
       <h2>Services</h2>

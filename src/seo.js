@@ -4,6 +4,9 @@ import { INDUSTRIES, LAYOUTS, getLayoutsForIndustry } from './data/december.js'
 
 export const SITE_URL = 'https://www.qingthecreator.xyz'
 export const SOCIAL_IMAGE = `${SITE_URL}/qing-class-portrait.jpg`
+export const PERSON_IMAGE_PATH = '/qing-hero-balanced-portrait.png'
+export const PERSON_IMAGE = `${SITE_URL}${PERSON_IMAGE_PATH}`
+export const PERSON_IMAGE_ALT = 'Giwa Oluwasheedah (QingTheCreator), wearing a white blazer with a blonde bob'
 
 const personId = `${SITE_URL}/#qing`
 const websiteId = `${SITE_URL}/#website`
@@ -31,9 +34,9 @@ export const basePerson = {
   '@type': 'Person',
   '@id': personId,
   name: 'Giwa Oluwasheedah',
-  alternateName: ['Qing', 'Qing The Creator'],
+  alternateName: ['Qing', 'Qing The Creator', 'QingTheCreator', 'QingTheCreator_'],
   url: SITE_URL,
-  image: SOCIAL_IMAGE,
+  image: PERSON_IMAGE,
   jobTitle: 'AI Product Builder and Creative Strategist',
   description: 'Lagos-based AI product builder and creative strategist creating mobile-first websites, digital products, AI business systems and Web3 content campaigns.',
   email: 'mailto:qinglidah@gmail.com',
@@ -53,6 +56,9 @@ export const basePerson = {
   sameAs: [
     'https://x.com/QingTheCreator_',
     'https://github.com/Thee-Web3-Qing',
+    'https://ng.linkedin.com/in/giwasheedah',
+    'https://www.youtube.com/@MsQinggg',
+    'https://seedstrideafrica.xyz/founder',
   ],
 }
 
@@ -70,8 +76,9 @@ const staticRoutes = {
     type:'WebPage', noindex:true,
   },
   '/': {
-    title: 'Qing The Creator | AI Product Builder and Creative Strategist',
-    description: 'Giwa Oluwasheedah, known as Qing The Creator, builds mobile-first websites, AI products, business systems and Web3 content campaigns from Lagos, Nigeria.',
+    title: 'Giwa Oluwasheedah (QingTheCreator) | AI Product Builder and Creative Strategist',
+    image: PERSON_IMAGE,
+    description: 'Giwa Oluwasheedah, known as QingTheCreator (Qing The Creator), builds mobile-first websites, AI products, business systems and Web3 content campaigns from Lagos, Nigeria.',
     label: 'Qing The Creator portfolio',
     heading: 'AI product builder, creative strategist and storyteller in Lagos, Nigeria.',
     paragraphs: [
@@ -322,6 +329,7 @@ export function buildSchema(seo) {
       mainEntity: seo.type === 'ProfilePage' ? { '@id': personId } : undefined,
       inLanguage: 'en',
     }
+    if (seo.path === '/') page.primaryImageOfPage = { '@type': 'ImageObject', contentUrl: PERSON_IMAGE, caption: PERSON_IMAGE_ALT }
     if (seo.path === '/products') page.hasPart = productWork
     if (seo.path === '/content') page.hasPart = contentWork
   }
